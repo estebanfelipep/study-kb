@@ -24,4 +24,5 @@ A public [API Gateway](../aws-apis/api-gateway.md) endpoint lets partners submit
 - [security-and-monitoring-on-aws.md](../../aws-data-engineering/security-and-monitoring-on-aws.md): WAF is a course service for data and network security, and protects the API Gateway entry point in the example secured pipeline.
 - [shield.md](shield.md): Shield Advanced uses WAF for layer 7 DDoS protection.
 - [api-gateway.md](../aws-apis/api-gateway.md): WAF attaches to API Gateway to block SQL injection and rate-limit each IP, so one bad client can't flood the ingestion Lambda.
+- [cloudfront.md](../aws-networking/cloudfront.md): WAF attaches to CloudFront to filter HTTP/HTTPS requests before they reach the cache or the origin.
 - [vpc.md](../aws-networking/vpc.md): security groups and network ACLs filter by IP and port inside a VPC, while WAF inspects HTTP content in front of the application.

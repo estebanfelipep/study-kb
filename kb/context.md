@@ -29,6 +29,8 @@ _Avoid:_ agentic AI, autonomous agent
 
 **Break-even analysis**: Finding the usage volume that justifies a PoC's one-time development and ongoing operational costs. See [genai-poc.md](ai/ai-engineering/genai-poc.md).
 
+**Cache key**: What a cache uses to decide two requests are the same: the path plus whichever headers, cookies and query strings the cache policy includes. It decides what gets read; the response's Cache-Control decides what gets written. See [caching.md](general-software-topics/caching.md).
+
 **Cached changes**: Changes made to a source database while a DMS full load runs. DMS stores them and applies them once the full load finishes, before ongoing replication starts. See [dms.md](aws/aws-services/aws-databases/dms.md).
 
 **Carry-back rule**: With extended thinking on and tools in use, every thinking block must go back to the API exactly as it arrived on the next turn. An edited, summarized or dropped block fails its signature check and the request is rejected. See [claude-api-foundations.md](ai/ai-engineering/claude-api-foundations.md).
@@ -36,6 +38,8 @@ _Avoid:_ agentic AI, autonomous agent
 **Catastrophic forgetting**: The main risk of Continued Pre-Training: the model loses general skills. Mixing in general text and evaluating on general tasks guard against it. See [core-concepts.md](ai/core-concepts.md).
 
 **CDC**: Change data capture. Replicating a database's ongoing inserts, updates and deletes rather than reloading it. See [replicating-databases-to-the-lake.md](data-engineering/replicating-databases-to-the-lake.md).
+
+**CDN**: Content delivery network. Edge caches that sit in front of an origin and serve stored copies to repeated requests. See [caching.md](general-software-topics/caching.md).
 
 **CDO**: Chief data officer. The executive who builds a data-driven culture and owns data and AI strategy. See [data-personas.md](data-engineering/data-personas.md).
 
@@ -55,6 +59,8 @@ _Avoid:_ CoT
 **Claude Managed Agents**: The public-beta Anthropic service where Anthropic runs the agent loop and the sandbox, and your app streams events in and results back. Sessions are stored server-side, so they aren't eligible for Zero Data Retention or a HIPAA BAA. See [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md).
 
 **Cleaned zone**: The data lake zone that holds each source after filtering anomalies, standardizing formats and correcting invalid values, still not combined with other sources. See [data-lake-zones.md](data-engineering/data-lake-zones.md).
+
+**CloudFront**: Amazon CloudFront, AWS's CDN. See [cloudfront.md](aws/aws-services/aws-networking/cloudfront.md).
 
 **Column statistics**: Per-column minimum, maximum, null count and distinct-value count computed for a Data Catalog table, to optimize queries. See [glue.md](aws/aws-services/aws-analytics/glue.md).
 

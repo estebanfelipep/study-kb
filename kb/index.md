@@ -11,6 +11,7 @@ Start here. This file lists only the KB's first layer: the subject folders and t
 
 - [data-engineering](data-engineering/data-engineering.md): vendor-neutral data engineering concepts: the role, discovery, the pipeline stages, storage, streaming, orchestration, and security and monitoring. Read when: you need a concept that holds regardless of vendor.
 - [ai](ai/ai.md): AI engineering regardless of vendor: generative AI, the AI engineer role, foundation models and how they're integrated and adapted, and RAG. Read when: you need what generative AI is, how foundation models are adapted, or how retrieval works.
+- [general-software-topics](general-software-topics/general-software-topics.md): software development topics that hold regardless of vendor, starting with HTTP caching. Read when: you need a general web or software concept that isn't data engineering or AI.
 - [aws](aws/aws.md): Amazon Web Services: one file per service, and the AWS certification tracks being studied (DEA-C01). Read when: you need how an AWS service works, which one to pick, or exam prep.
 
 ## Reference
