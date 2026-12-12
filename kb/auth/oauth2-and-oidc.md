@@ -1,3 +1,6 @@
+- Resources
+	- https://www.youtube.com/watch?v=t18YB3xDfXI
+
 OAuth 2 is an open standard protocol to let a client/application act on behalf of a resource owner/user. OIDC is a standard on top of OAuth 2 that enables the client to have identity information of the resource owner.
 
 It is important to understand the entities involved in this protocol.
