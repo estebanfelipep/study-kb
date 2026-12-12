@@ -54,7 +54,7 @@ A stream record usually has:
 
 Streams are **temporary**: records expire after a retention period, not because someone read them. Consumers read **by position**, each keeping its own position, so several consumers can read the same records and any of them can **replay** older ones.
 
-How AWS implements this is in [kinesis-data-streams.md](../aws/aws-services/aws-analytics/kinesis-data-streams.md) and [msk.md](../aws/aws-services/aws-analytics/msk.md).
+Kafka, the open-source platform that implements this model, is in [apache-kafka.md](../general-software-topics/apache-kafka.md). How AWS implements it is in [kinesis-data-streams.md](../aws/aws-services/aws-analytics/kinesis-data-streams.md) and [msk.md](../aws/aws-services/aws-analytics/msk.md).
 
 ## Data in motion vs data at rest
 

@@ -19,6 +19,8 @@ _Avoid:_ agentic AI, autonomous agent
 
 **Apache Iceberg**: The open table format most widely adopted on AWS, developed at Netflix. See [open-table-formats.md](data-engineering/open-table-formats.md).
 
+**Apache Kafka**: The open-source distributed event-streaming platform: topics split into partitions, read by consumer groups, kept for replay. Amazon MSK runs it managed. See [apache-kafka.md](general-software-topics/apache-kafka.md).
+
 **Apache Spark**: The open-source distributed engine for processing data too big for one machine, in batch and streaming. Runs under Glue and EMR. See [apache-spark.md](data-engineering/apache-spark.md).
 
 **Automation**: Running a single repetitive task without manual effort. See [orchestration-and-automation.md](data-engineering/orchestration-and-automation.md).

@@ -30,6 +30,7 @@ Amazon MSK provides fully managed **Apache Kafka** clusters for real-time stream
 - [redshift.md](redshift.md): Redshift streaming ingestion can create a materialized view over an MSK topic and read it directly.
 - [managed-service-for-apache-flink.md](managed-service-for-apache-flink.md): Flink can read an MSK topic and process it in real time.
 - [kinesis-data-streams.md](kinesis-data-streams.md): both store a stream for consumers to process and replay; MSK is the Kafka-based option, KDS the AWS-native one.
+- [apache-kafka.md](../../../general-software-topics/apache-kafka.md): MSK is a managed Apache Kafka cluster; the topics, partitions, offsets and consumer groups you work with are Kafka's.
 - [batch-and-streaming.md](../../../data-engineering/batch-and-streaming.md): MSK implements a stream as described here, with Kafka topics and partitions instead of Kinesis shards.
 - [choosing-ingestion-services.md](../../aws-data-engineering/choosing-ingestion-services.md): compares MSK with Kinesis Data Streams and Firehose: pick MSK when the question says "Apache Kafka" or "existing Kafka applications"; Firehose when you want delivery with no servers; KDS for AWS-native streaming.
 - [choosing-storage-and-processing-services.md](../../aws-data-engineering/choosing-storage-and-processing-services.md): compares MSK Serverless, provisioned MSK and KDS on-demand: MSK Serverless is Kafka without operations; provisioned MSK gives full control and very high steady throughput; KDS on-demand is serverless but not Kafka.
