@@ -14,6 +14,7 @@ Start here. This file lists only the KB's first layer: the subject folders and t
 - [general-software-topics](general-software-topics/general-software-topics.md): software development topics that hold regardless of vendor, starting with HTTP caching. Read when: you need a general web or software concept that isn't data engineering or AI.
 - [auth](auth/auth.md): authentication and authorization protocols regardless of vendor, starting with OAuth 2 and OIDC. Read when: you need how delegated access, access tokens or ID tokens work.
 - [aws](aws/aws.md): Amazon Web Services: one file per service, and the AWS certification tracks being studied (DEA-C01). Read when: you need how an AWS service works, which one to pick, or exam prep.
+- [interviews](interviews/interviews.md): technical interview preparation: answering habits, STAR stories and frameworks to fall back on. Read when: you are preparing for or reviewing a technical interview.
 
 ## Reference
 
