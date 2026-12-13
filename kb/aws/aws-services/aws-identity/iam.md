@@ -46,6 +46,8 @@ AWS account
 | **Group** | A set of users | None: you can't sign in as a group | Attach a policy once and every member gets it |
 | **Role** | An identity that whoever needs it **assumes** | Temporary | AWS services (a Glue job), applications and federated users. An EC2 instance gets its role through an instance profile, so no keys are stored on it |
 
+Not any entity can assume a role: the role's **trust policy** names who may (see [Roles: who can assume them](#roles-who-can-assume-them)).
+
 **A service that needs permissions: user or role?** Where it runs decides:
 
 | The service runs… | It gets permissions through |
@@ -168,6 +170,47 @@ Account B (the caller)            Account A (owns the bucket)
 └─────────────────────────┘       └─────────────────────────┘
       Both must allow it, or the request is denied.
 ````
+
+### Roles: who can assume them
+
+A role is both an **identity** (it has permissions) and a **resource** (someone has to be allowed to become it). So it carries both kinds of policy:
+
+|  | **Permissions policy** | **Trust policy** |
+| --- | --- | --- |
+| Kind | Identity-based | **Resource-based**, attached to the role itself |
+| Answers | "What can this role do once it is assumed?" | "**Who may assume this role?**" |
+| `Principal` | Not written: the role is the principal | **Required**: an account, user, role, AWS service or federated identity |
+| `Action` | `s3:GetObject` and so on | `sts:AssumeRole` (`sts:AssumeRoleWithSAML` or `sts:AssumeRoleWithWebIdentity` for federated identities) |
+| Required | For the role to be able to do anything | Always: every role has one, and a role can't be created without it |
+
+**Any entity can't assume a role.** Only the principals named in its trust policy can. This trust policy lets the EC2 service take on the role `report-reader` (this is how an instance gets its role through an instance profile), and no other service:
+
+````json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "ec2.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+````
+
+There is no `Resource` element, because the resource is the role the policy is attached to. A `Condition` is optional, for example to require MFA.
+
+**There is only one kind of trust policy.** "Trust policy" always means this resource-based policy attached to a role. Only roles have one, because only roles are assumed: users and groups have identity-based policies only. What varies from role to role is the `Principal`, and the `Action` that goes with it:
+
+| Who assumes the role | `Principal` | `Action` |
+| --- | --- | --- |
+| An AWS service (EC2, Lambda, Glue) | `{ "Service": "ec2.amazonaws.com" }` | `sts:AssumeRole` |
+| A user or role in the same account | The user or role ARN, or the account `root` | `sts:AssumeRole` |
+| Another AWS account | The other account's ARN | `sts:AssumeRole` |
+| A person signing in through SAML (corporate SSO) | `{ "Federated": "arn:aws:iam::…:saml-provider/…" }` | `sts:AssumeRoleWithSAML` |
+| An application using a web identity (OIDC, such as GitHub Actions) | `{ "Federated": "arn:aws:iam::…:oidc-provider/…" }` | `sts:AssumeRoleWithWebIdentity` |
+
+A **group can't be a `Principal`**, in a trust policy or any other resource-based policy. To let a group's members assume a role, name the account in the trust policy and attach a policy that allows `sts:AssumeRole` to the group.
 
 ## Example
 
