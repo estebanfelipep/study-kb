@@ -14,12 +14,12 @@ CloudFront is a **content delivery network (CDN)**. A request reaches an edge lo
 - **Vary:** CloudFront mostly ignores it and uses the cache policy instead.
 - **`X-Cache` response header:**
 
-  | Value | Meaning |
-  | --- | --- |
-  | `Hit from cloudfront` | Served from the edge cache. The origin never ran. |
-  | `Miss from cloudfront` | Fetched from the origin. |
-  | `RefreshHit from cloudfront` | The stored copy was stale, and the origin confirmed it was still valid. |
-  | `Error from cloudfront` | The request failed. |
+| Value                        | Meaning                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `Hit from cloudfront`        | Served from the edge cache. The origin never ran.                       |
+| `Miss from cloudfront`       | Fetched from the origin.                                                |
+| `RefreshHit from cloudfront` | The stored copy was stale, and the origin confirmed it was still valid. |
+| `Error from cloudfront`      | The request failed.                                                     |
 
 ## Example
 
