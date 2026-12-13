@@ -2,7 +2,7 @@
 
 This folder holds one file per AWS service, grouped into category subfolders. A service's facts live in its one file, whichever certification or track they came up in. A service that belongs to two or more categories goes in `aws-general-services/` instead of being split or copied. Once a service outgrows one file, it moves into its own subfolder with an index (`glue/glue.md`).
 
-Every service file has the same shape: **What it is**, **Characteristics**, **Example**, and **Related** links. Comparisons between services and exam pick-rules don't live here; they're in the `choosing-*` files of [aws-data-engineering](../aws-data-engineering/aws-data-engineering.md).
+Every service file has the same shape: **What it is**, **Characteristics**, **Example**, and **Related** links. Comparisons between services and exam pick-rules don't live here; they're in the `choosing-*` files of [aws-data-engineering](../aws-data-engineering/aws-data-engineering.md) and [aws-solutions-architect](../aws-solutions-architect/aws-solutions-architect.md).
 
 ## How to read this folder
 
@@ -34,5 +34,5 @@ Every service file has the same shape: **What it is**, **Characteristics**, **Ex
 
 **Wrapping everything**
 
-- [aws-security/](aws-security/aws-security.md): KMS, Macie, GuardDuty, WAF, Shield, Control Tower and Audit Manager. Read when: you need encryption, PII discovery, threat detection, web or DDoS protection, account governance or compliance evidence.
+- [aws-security/](aws-security/aws-security.md): KMS, Secrets Manager, Macie, GuardDuty, WAF, Shield, Control Tower and Audit Manager. Read when: you need encryption, secrets storage and rotation, PII discovery, threat detection, web or DDoS protection, account governance or compliance evidence.
 - [aws-monitoring/](aws-monitoring/aws-monitoring.md): CloudWatch, X-Ray, Managed Grafana, CloudTrail, Config and Systems Manager. Read when: you need metrics, logs, traces, auditing or operational dashboards.

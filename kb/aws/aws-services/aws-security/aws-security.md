@@ -1,6 +1,6 @@
 # aws-security — index
 
-Encryption, sensitive data discovery, threat detection, web and DDoS protection, compliance evidence and account governance.
+Encryption, secrets, sensitive data discovery, threat detection, web and DDoS protection, compliance evidence and account governance.
 
 ## How to read this folder
 
@@ -13,6 +13,7 @@ Encryption, sensitive data discovery, threat detection, web and DDoS protection,
 **Protect the data**
 
 - [kms.md](kms.md): KMS key types, envelope encryption, and encrypting pipeline data at rest. Read when: you need how data at rest is encrypted, who controls keys, or why KMS doesn't cover data in transit.
+- [secrets-manager.md](secrets-manager.md): Secrets Manager's stored secrets, automatic rotation and Cross-Region replication. Read when: you need to store database credentials or API keys, or rotate them automatically.
 - [macie.md](macie.md): Macie's ML-based discovery and classification of PII and sensitive data in S3. Read when: you need to find PII in S3 or flag risky bucket settings.
 
 **Protect the system**

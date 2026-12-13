@@ -12,5 +12,6 @@ Read [data-engineering](../data-engineering/data-engineering.md) or [ai](../ai/a
 ## Files (in reading order)
 
 - [aws-data-engineering/](aws-data-engineering/aws-data-engineering.md): the AWS data engineering track and the AWS Certified Data Engineer – Associate (DEA-C01) exam. Read when: you need which services fit each pipeline stage, how to choose between services, or exam traps.
+- [aws-solutions-architect/](aws-solutions-architect/aws-solutions-architect.md): the AWS Certified Solutions Architect – Associate (SAA-C03) track: which service to choose for an architecture. Read when: you need a pick-rule for the Solutions Architect exam, such as where to store a secret or a configuration value.
 - [aws-ai-engineering/](aws-ai-engineering/aws-ai-engineering.md): the AWS AI engineering track: how AWS services combine to build generative AI systems, such as model chains. Read when: you need which AWS services coordinate a multi-step AI workflow.
 - [aws-services/](aws-services/aws-services.md): one file, or folder, per AWS service. Read when: you need how a specific service works, its characteristics, limits or a usage example.

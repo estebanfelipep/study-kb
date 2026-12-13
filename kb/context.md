@@ -257,6 +257,8 @@ _Avoid:_ LLM-as-a-judge
 **Parallelization**: A workflow pattern where several LLM calls run at once and code aggregates their outputs, by sectioning or voting. See [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md).
 _Avoid:_ parallel processing
 
+**Parameter Store**: The Systems Manager feature that stores configuration values and secrets as named, hierarchical parameters, with no automatic rotation. See [systems-manager.md](aws/aws-services/aws-monitoring/systems-manager.md).
+
 **Partition (table)**: One combination of partition-key values of a lake table, stored under its own path, such as `year=2024/month=3/day=13/`. See [partitioning.md](data-engineering/partitioning.md).
 
 **Partition key (stream)**: A producer-chosen value that decides which shard or partition a stream record goes to, keeping one key's records in order. See [batch-and-streaming.md](data-engineering/batch-and-streaming.md).
@@ -321,6 +323,8 @@ _Avoid:_ SCD type 2
 **Sampling**: How an LLM picks each next token, which makes generation non-deterministic: the same prompt can return different wording each run, so exact-text tests are unreliable. See [claude-api-foundations.md](ai/ai-engineering/claude-api-foundations.md).
 
 **Schema-on-read / schema-on-write**: Applying structure when data is read (lakes) vs defining it before loading (warehouses, databases). See [data-lakes-and-warehouses.md](data-engineering/data-lakes-and-warehouses.md).
+
+**Secrets Manager**: The AWS service that stores secrets such as database credentials and rotates them automatically. See [secrets-manager.md](aws/aws-services/aws-security/secrets-manager.md).
 
 **Sectioning**: The parallelization variant that splits a task into independent subtasks run in parallel. See [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md).
 
