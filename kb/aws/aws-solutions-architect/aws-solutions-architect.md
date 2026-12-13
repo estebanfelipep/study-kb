@@ -7,14 +7,14 @@ Read [aws-services](../aws-services/aws-services.md) instead for how an individu
 ## How to read this folder
 
 - **Before:** the service files for the services being compared, in [aws-services](../aws-services/aws-services.md).
-- **Order:** the four domains first, because every pick-rule is a trade-off between them. Then one `choosing-*` file per area, added as each area is studied.
+- **Order:** the four domains first, because every pick-rule is a trade-off between them. Then follow the domain you are studying in the topic list of that same file, which says which service files and `choosing-*` files to read and in what order. One `choosing-*` file is added per area as it is studied.
 - **After:** practice exams. Record mistakes in the matching `choosing-*` file.
 
 ## Files (in reading order)
 
 **Foundations**
 
-- [architecting-on-aws.md](architecting-on-aws.md): the four domains (secure, high-performing, resilient, cost-optimized), the design principle behind each, and the rule that security is never traded away. Read when: you need what the exam evaluates, or how to weigh trade-offs between requirements.
+- [architecting-on-aws.md](architecting-on-aws.md): the four domains (secure, high-performing, resilient, cost-optimized), the design principle behind each, the rule that security is never traded away, and the topics studied so far listed by domain in reading order. Read when: you need what the exam evaluates, how to weigh trade-offs between requirements, or where to go next within a domain.
 
 **Choose between services**
 

@@ -19,8 +19,27 @@ The principles pull against each other. More resilience (replicas, multiple AZs)
 
 **Security is the exception.** Performance, resilience and cost are traded against each other as the requirements dictate, but security isn't traded for any of them. Trading it away is neither good practice nor what the exam expects.
 
-## Related
+## Topics by domain
 
-- [choosing-secrets-and-configuration-services.md](choosing-secrets-and-configuration-services.md): applies the Secure domain and the cost trade-off to one choice: Secrets Manager when a secret must rotate, the free Parameter Store when it doesn't.
+This is where to go after the four domains. Each topic is listed under the domain whose requirement drives it, in the order to read it, and every link says how the topic serves the domain. A topic that also serves another domain is linked there too, with how.
+
+### Secure
+
+**Who can access: permissions logic**
+
+- [iam.md](../aws-services/aws-identity/iam.md): the permissions logic behind every Secure question: identity-based vs resource-based policies, explicit deny, cross-account access and role trust policies.
+
+**Protect data**
+
 - [kms.md](../aws-services/aws-security/kms.md): implements "protect data at rest" with encryption keys.
 - [acm.md](../aws-services/aws-apis/acm.md): implements "protect data in transit" with TLS certificates.
+
+**Store secrets and configuration**
+
+- [secrets-manager.md](../aws-services/aws-security/secrets-manager.md): keeps credentials out of code and rotates them automatically, and a resource policy limits who can read each one.
+- [systems-manager.md](../aws-services/aws-monitoring/systems-manager.md): its Parameter Store holds configuration values, and secrets that don't need rotation, at no cost on the standard tier.
+- [choosing-secrets-and-configuration-services.md](choosing-secrets-and-configuration-services.md): applies the Secure domain and the cost trade-off to one choice: Secrets Manager when a secret must rotate, the free Parameter Store when it doesn't.
+
+### Resilient, High-performing and Cost-optimized
+
+No topics of their own yet. They get a section each, in the same form, when the course reaches them.
