@@ -95,4 +95,4 @@ Both buffer data between producers and consumers.
 Both can send HTTP requests to Lambda.
 
 - **API Gateway:** API features (keys, usage plans, throttling, request validation, caching), pay per request. Best for **public or partner APIs**.
-- **ALB:** simpler, cheaper at very high steady traffic, and also routes to EC2 and containers. Best for **web apps** with mixed backends.
+- **ALB:** simpler, cheaper at very high steady traffic, and also routes to EC2 and containers. Best for **web apps** with mixed backends. See [elastic-load-balancing.md](../aws-services/aws-networking/elastic-load-balancing.md).

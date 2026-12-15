@@ -20,5 +20,6 @@ A data API behind [API Gateway](api-gateway.md) serves `https://data.example.com
 
 - [kms.md](../aws-security/kms.md): the two split encryption. ACM certificates protect data in transit (TLS); KMS keys protect data at rest.
 - [api-gateway.md](api-gateway.md): API Gateway serves HTTPS endpoints with ACM certificates, which ACM renews automatically.
+- [elastic-load-balancing.md](../aws-networking/elastic-load-balancing.md): a load balancer holds the ACM certificate and terminates TLS for its targets.
 - [choosing-security-and-monitoring-services.md](../../aws-data-engineering/choosing-security-and-monitoring-services.md): compares ACM with KMS: ACM manages certificates for HTTPS, KMS manages encryption keys for stored data.
 - [security-and-monitoring-on-aws.md](../../aws-data-engineering/security-and-monitoring-on-aws.md): ACM is listed under access management, and in the secured pipeline example partners reach API Gateway over HTTPS with an ACM certificate.

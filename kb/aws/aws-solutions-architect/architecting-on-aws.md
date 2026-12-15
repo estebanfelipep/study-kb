@@ -33,6 +33,7 @@ This is where to go after the four domains. Each topic is listed under the domai
 
 - [kms.md](../aws-services/aws-security/kms.md): implements "protect data at rest" with encryption keys.
 - [acm.md](../aws-services/aws-apis/acm.md): implements "protect data in transit" with TLS certificates.
+- [elastic-load-balancing.md](../aws-services/aws-networking/elastic-load-balancing.md): terminates TLS with an ACM certificate, and an ALB can sit behind WAF.
 
 **Store secrets and configuration**
 
@@ -40,6 +41,18 @@ This is where to go after the four domains. Each topic is listed under the domai
 - [systems-manager.md](../aws-services/aws-monitoring/systems-manager.md): its Parameter Store holds configuration values, and secrets that don't need rotation, at no cost on the standard tier.
 - [choosing-secrets-and-configuration-services.md](choosing-secrets-and-configuration-services.md): applies the Secure domain and the cost trade-off to one choice: Secrets Manager when a secret must rotate, the free Parameter Store when it doesn't.
 
-### Resilient, High-performing and Cost-optimized
+### Resilient
 
-No topics of their own yet. They get a section each, in the same form, when the course reaches them.
+**Survive the loss of a failure boundary**
+
+- [vpc.md](../aws-services/aws-networking/vpc.md): the map the other topics rely on: Regions, Availability Zones, and the rule that a subnet lives in one AZ, so spreading resources across subnets spreads them across AZs.
+- [elastic-load-balancing.md](../aws-services/aws-networking/elastic-load-balancing.md): implements "automatically recover from failure": one entry point across targets in several AZs, with unhealthy targets removed automatically.
+- [choosing-load-balancers.md](choosing-load-balancers.md): which load balancer to pick (ALB, NLB or Gateway), and why surviving an AZ failure needs targets in at least two AZs.
+
+### High-performing
+
+- [elastic-load-balancing.md](../aws-services/aws-networking/elastic-load-balancing.md): an NLB handles millions of requests per second with very low latency, and an ALB sends each request to the service that fits it.
+
+### Cost-optimized
+
+No topics of their own yet. They get a section in the same form when the course reaches them.

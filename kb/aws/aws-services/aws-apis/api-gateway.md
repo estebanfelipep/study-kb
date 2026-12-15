@@ -26,6 +26,7 @@ A data team exposes a **metrics API** to other internal teams. A request to `GET
 - [dynamodb.md](../aws-databases/dynamodb.md): in the metrics API example, the Lambda behind API Gateway reads the precomputed value from DynamoDB.
 - [waf.md](../aws-security/waf.md): WAF sits in front of API Gateway and blocks web attacks such as SQL injection, plus request floods.
 - [acm.md](acm.md): ACM provides the certificate that lets an API Gateway endpoint serve HTTPS.
+- [elastic-load-balancing.md](../aws-networking/elastic-load-balancing.md): an ALB is the alternative front door for Lambda, simpler and cheaper at high steady traffic, and it also routes to EC2 and containers.
 - [choosing-orchestration-services.md](../../aws-data-engineering/choosing-orchestration-services.md): compares API Gateway with an Application Load Balancer: API Gateway has API features (keys, throttling, validation) and per-request pricing for public or partner APIs; ALB is simpler and cheaper at high steady traffic for web apps.
 - [zero-etl-and-serverless-on-aws.md](../../aws-data-engineering/zero-etl-and-serverless-on-aws.md): API Gateway is the "expose APIs" role in the serverless services list, the alternative to ALB + EC2.
 - [security-and-monitoring-on-aws.md](../../aws-data-engineering/security-and-monitoring-on-aws.md): the secured pipeline example starts with partners sending data to API Gateway over HTTPS, protected by WAF and Shield.

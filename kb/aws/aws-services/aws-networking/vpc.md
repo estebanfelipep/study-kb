@@ -1,10 +1,40 @@
 # Amazon VPC, security groups and network ACLs
 
-This file covers network isolation for data pipelines: VPCs, subnets, security groups, network ACLs and VPC endpoints.
+This file covers network isolation for data pipelines: Regions and Availability Zones, VPCs, subnets, security groups, network ACLs and VPC endpoints.
 
 ## What it is
 
 A **VPC** is your private network in AWS. **Security groups, network ACLs and firewalls** restrict network access and secure compute and storage. Best practice is to use a **VPC and network ACLs** so resources aren't exposed publicly. These belong to **data and network security**, one of the five security areas.
+
+## Regions and Availability Zones
+
+AWS is divided into **Regions**, and each Region into **Availability Zones**. A VPC and its subnets are placed on that map.
+
+```
+ AWS Global Infrastructure
+ │
+ ├── Region (a geographic area, e.g. us-east-1)
+ │    │
+ │    ├── Availability Zone A ── one or more data centers
+ │    ├── Availability Zone B ── one or more data centers
+ │    └── Availability Zone C ── one or more data centers
+ │
+ └── Region (e.g. eu-west-1)
+      └── its own AZs ...
+```
+
+- **Region:** a geographic area. Regions are isolated from each other.
+- **Availability Zone (AZ):** one or more separate data centers inside a Region, each with its own power, cooling and network. They are far enough apart that one failure doesn't take down another, and close enough for low-latency links. A Region usually has three or more.
+- **A VPC belongs to one Region** and spans all of its AZs.
+- **A subnet belongs to exactly one AZ.** That is how you decide which AZ a resource runs in.
+
+Where a resource lives decides what happens when an AZ fails:
+
+| Scope | Examples | Where it lives |
+| --- | --- | --- |
+| **Zonal** | EC2 instance, EBS volume, subnet | One AZ. If that AZ fails, it fails. |
+| **Regional** | VPC, load balancer, S3 bucket, DynamoDB table | The Region as a whole. The service spreads itself across AZs. |
+| **Global** | IAM, CloudFront, Route 53 | Not tied to one Region. |
 
 ## Characteristics
 
@@ -32,3 +62,4 @@ A network ACL blocks a known bad IP range from the whole subnet.
 - [guardduty.md](../aws-security/guardduty.md): GuardDuty analyzes VPC Flow Logs to detect malicious network traffic.
 - [waf.md](../aws-security/waf.md): security groups and NACLs filter IPs and ports at layers 3–4, while WAF inspects HTTP requests at layer 7.
 - [site-to-site-vpn.md](site-to-site-vpn.md): a Site-to-Site VPN connects an on-premises network to the VPC through a virtual private gateway attached to it.
+- [elastic-load-balancing.md](elastic-load-balancing.md): a load balancer is a regional resource whose nodes sit in the subnets, one per AZ, that you enable for it.

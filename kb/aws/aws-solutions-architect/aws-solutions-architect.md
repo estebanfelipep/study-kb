@@ -19,6 +19,7 @@ Read [aws-services](../aws-services/aws-services.md) instead for how an individu
 **Choose between services**
 
 - [choosing-secrets-and-configuration-services.md](choosing-secrets-and-configuration-services.md): Secrets Manager vs Parameter Store, and which service holds a secret, a configuration value or an encryption key. Read when: a question asks where to store credentials or application configuration.
+- [choosing-load-balancers.md](choosing-load-balancers.md): ALB vs NLB (and the Gateway Load Balancer): layer, routing, static IPs, performance, WAF and PrivateLink, plus the pick-rules. Read when: a question asks which load balancer to use, or how to survive an AZ failure behind one.
 
 ## Gaps
 

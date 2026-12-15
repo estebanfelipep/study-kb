@@ -48,6 +48,7 @@ The answer comes back in seconds. No pipeline was built, no database was loaded,
 - [choosing-delivery-services.md](../../aws-data-engineering/choosing-delivery-services.md): also compares Athena with Glue (answering questions vs making data better) and gives how much Glue an Athena setup needs.
 - [data-firehose.md](data-firehose.md): Firehose can convert streams to Parquet or ORC before writing to S3, which means Athena later scans less data per query and costs less.
 - [step-functions.md](../aws-application-coordination/step-functions.md): Step Functions can start an Athena query as a workflow step (for example a nightly row-count check) and pass the results to Lambda.
+- [elastic-load-balancing.md](../aws-networking/elastic-load-balancing.md): ALB access logs are delivered to S3, which is what the example query reads.
 - [quicksight.md](quicksight.md): QuickSight dashboards are often built on top of Athena queries over S3 data.
 - [choosing-delivery-services.md](../../aws-data-engineering/choosing-delivery-services.md): compares Athena with Redshift and Redshift Spectrum: Athena is serverless and billed per data scanned for ad hoc SQL on S3; Redshift is a warehouse tuned for frequent, complex, concurrent queries; Spectrum is the Redshift feature for joining S3 data with warehouse tables.
 - [zero-etl-and-serverless-on-aws.md](../../aws-data-engineering/zero-etl-and-serverless-on-aws.md): Athena is one of the five zero-ETL services: it avoids ETL by querying S3 in place.

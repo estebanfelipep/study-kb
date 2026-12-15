@@ -15,6 +15,8 @@ _Avoid:_ agentic AI, autonomous agent
 
 **Agentic system**: Any system that combines LLMs and tools: either a workflow or an agent. See [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md).
 
+**ALB**: Application Load Balancer. The Elastic Load Balancing type that works at layer 7 and routes HTTP requests by path, host name or header. See [elastic-load-balancing.md](aws/aws-services/aws-networking/elastic-load-balancing.md).
+
 **Apache Hudi**: One of the three common open table formats. See [open-table-formats.md](data-engineering/open-table-formats.md).
 
 **Apache Iceberg**: The open table format most widely adopted on AWS, developed at Netflix. See [open-table-formats.md](data-engineering/open-table-formats.md).
@@ -26,6 +28,8 @@ _Avoid:_ agentic AI, autonomous agent
 **Automation**: Running a single repetitive task without manual effort. See [orchestration-and-automation.md](data-engineering/orchestration-and-automation.md).
 
 **Autorater**: An automated system, typically a foundation model itself, that evaluates, scores or critiques another generative AI application's outputs against a rubric. The same mechanism as an LLM judge. See [rubrics-and-llm-judge.md](ai/ai-engineering/evals/rubrics-and-llm-judge.md).
+
+**Availability Zone (AZ)**: One or more separate data centers inside an AWS Region, each with its own power, cooling and network. A subnet belongs to exactly one. See [vpc.md](aws/aws-services/aws-networking/vpc.md).
 
 **BM25**: A keyword search algorithm: the ranking function search engines use to estimate how relevant documents are to a search query. See [core-concepts.md](ai/core-concepts.md).
 
@@ -81,6 +85,8 @@ _Avoid:_ CoT
 **CPT**: Continued Pre-Training. Training a foundation model further on unlabeled domain text, with the same next-token objective as the original pre-training, before fine-tuning. See [core-concepts.md](ai/core-concepts.md).
 
 **Crawler**: A Glue component that scans data, infers format and schema, and writes tables to the Data Catalog. See [glue.md](aws/aws-services/aws-analytics/glue.md).
+
+**Cross-zone load balancing**: The load balancer setting that lets each node send traffic to targets in all enabled AZs, not only its own. On by default for an ALB, off for an NLB. See [elastic-load-balancing.md](aws/aws-services/aws-networking/elastic-load-balancing.md).
 
 **CTAS**: `CREATE TABLE AS SELECT`. An Athena statement that writes a query's results to S3 as new files and registers them as a table. See [athena.md](aws/aws-services/aws-analytics/athena.md).
 
@@ -240,6 +246,8 @@ _Avoid:_ LLM-as-a-judge
 
 **MTTD / MTTR**: Mean time to detection and mean time to recovery. See [data-discovery.md](data-engineering/data-discovery.md).
 
+**NLB**: Network Load Balancer. The Elastic Load Balancing type that works at layer 4, with a static IP per AZ and very low latency. See [elastic-load-balancing.md](aws/aws-services/aws-networking/elastic-load-balancing.md).
+
 **OLAP**: Online analytical processing. Large scans and aggregations for analytics, on columnar storage. See [data-lakes-and-warehouses.md](data-engineering/data-lakes-and-warehouses.md).
 
 **OLTP**: Online transaction processing. Many small reads and writes for an application, on row-based storage. See [data-lakes-and-warehouses.md](data-engineering/data-lakes-and-warehouses.md).
@@ -297,6 +305,8 @@ _Avoid:_ sequential chaining
 **Readability modeling**: Telling a model how simple or complex its answer should be, as opposed to structured output, which controls the format. See [prompt-and-context-engineering.md](ai/ai-engineering/prompt-and-context-engineering.md).
 
 **Reasoning mode**: A per-request setting for whether Claude reasons before answering. Worth the cost on hard multi-step problems, wasted on lookups and classification. Separate from model choice. Extended thinking turns it on. See [claude-api-foundations.md](ai/ai-engineering/claude-api-foundations.md).
+
+**Region (AWS)**: A geographic area that holds several Availability Zones and is isolated from other Regions. A VPC belongs to one. See [vpc.md](aws/aws-services/aws-networking/vpc.md).
 
 **Replication instance**: The managed server that runs DMS tasks, reading from a source endpoint and writing to a target endpoint. See [dms.md](aws/aws-services/aws-databases/dms.md).
 
@@ -373,6 +383,8 @@ _Avoid:_ SCD type 2
 **Survivorship**: The rules that decide which source wins for each field when records are merged into a golden record. See [unified-customer-data.md](data-engineering/unified-customer-data.md).
 
 **Target endpoint**: The DMS connection to the data store it migrates to. See [dms.md](aws/aws-services/aws-databases/dms.md).
+
+**Target group**: The set of targets (instances, IP addresses, Lambda functions) a load balancer forwards to, with its own health check. See [elastic-load-balancing.md](aws/aws-services/aws-networking/elastic-load-balancing.md).
 
 **TCO**: Total cost of ownership. Inference, infrastructure, development time and ongoing maintenance, compared against the current process. See [genai-poc.md](ai/ai-engineering/genai-poc.md).
 
