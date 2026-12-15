@@ -9,6 +9,11 @@ This file covers IAM: identities, policies, least privilege, and its role in sec
 
 IAM manages **fine-grained access and permissions** for human users, software users, other services and microservices. It is the main service for **access management**, one of the five security areas, and applies **granular permissions per user or group using policies**. In a data pipeline, every job, function and analyst reaches AWS services through IAM.
 
+- AWS turns each request into the **request context**: who's asking, which action, on which resource.
+- Before it reads a single policy, the answer is no. Nothing said yes, so it's an **implicit deny**.
+- An **identity-based policy** sits on whoever asks; a **resource-based policy**, like a bucket policy, sits on the resource.
+- Inside one account, an Allow in either one, or both, lets the request in. Across two accounts, both sides must allow.
+
 ## Characteristics
 
 - Used in **every stage** of the pipeline; a security service rather than a governance one.
