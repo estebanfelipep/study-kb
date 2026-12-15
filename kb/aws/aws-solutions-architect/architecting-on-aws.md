@@ -25,22 +25,9 @@ This is where to go after the four domains. Each topic is listed under the domai
 
 ### Secure
 
-**Who can access: permissions logic**
+**Access control and secrets**
 
-- [iam.md](../aws-services/aws-identity/iam.md): the permissions logic behind every Secure question: identity-based vs resource-based policies, explicit deny, cross-account access and role trust policies.
-- [sts.md](../aws-services/aws-identity/sts.md): what an assumed role hands back (key ID, secret, session token and expiration), so nothing long-term is stored.
-
-**Protect data**
-
-- [kms.md](../aws-services/aws-security/kms.md): implements "protect data at rest" with encryption keys.
-- [acm.md](../aws-services/aws-apis/acm.md): implements "protect data in transit" with TLS certificates.
-- [elastic-load-balancing.md](../aws-services/aws-networking/elastic-load-balancing.md): terminates TLS with an ACM certificate, and an ALB can sit behind WAF.
-
-**Store secrets and configuration**
-
-- [secrets-manager.md](../aws-services/aws-security/secrets-manager.md): keeps credentials out of code and rotates them automatically, and a resource policy limits who can read each one.
-- [systems-manager.md](../aws-services/aws-monitoring/systems-manager.md): its Parameter Store holds configuration values, and secrets that don't need rotation, at no cost on the standard tier.
-- [choosing-secrets-and-configuration-services.md](choosing-secrets-and-configuration-services.md): applies the Secure domain and the cost trade-off to one choice: Secrets Manager when a secret must rotate, the free Parameter Store when it doesn't.
+- [access-control-and-secrets.md](access-control-and-secrets.md): who may do what and where credentials live: IAM policy evaluation, roles for workloads, Secrets Manager vs Parameter Store, and the least-privilege examples that combine them. Read when: a question asks who can access a resource, how a workload gets permissions, or where a secret is stored.
 
 ### Resilient
 
@@ -56,4 +43,4 @@ This is where to go after the four domains. Each topic is listed under the domai
 
 ### Cost-optimized
 
-No topics of their own yet. They get a section in the same form when the course reaches them.
+No topics of their own yet. They get a section in the same form when they are studied.

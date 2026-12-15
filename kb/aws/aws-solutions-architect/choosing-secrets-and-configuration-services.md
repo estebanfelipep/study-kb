@@ -46,3 +46,4 @@ Parameter Store can read a Secrets Manager secret through the path `/aws/referen
 - [systems-manager.md](../aws-services/aws-monitoring/systems-manager.md): the Parameter Store section holds the right column: types, tiers and hierarchy.
 - [kms.md](../aws-services/aws-security/kms.md): both services encrypt with KMS, but KMS itself stores keys, not values.
 - [choosing-security-and-monitoring-services.md](../aws-data-engineering/choosing-security-and-monitoring-services.md): compares Secrets Manager with KMS and CloudHSM (a stored password vs managed keys vs dedicated hardware).
+- [access-control-and-secrets.md](access-control-and-secrets.md): the topic file that puts this pick-rule next to IAM policy evaluation, roles for workloads and the least-privilege example.

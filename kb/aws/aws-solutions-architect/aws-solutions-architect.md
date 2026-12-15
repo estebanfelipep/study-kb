@@ -7,14 +7,18 @@ Read [aws-services](../aws-services/aws-services.md) instead for how an individu
 ## How to read this folder
 
 - **Before:** the service files for the services being compared, in [aws-services](../aws-services/aws-services.md).
-- **Order:** the four domains first, because every pick-rule is a trade-off between them. Then follow the domain you are studying in the topic list of that same file, which says which service files and `choosing-*` files to read and in what order. One `choosing-*` file is added per area as it is studied.
-- **After:** practice exams. Record mistakes in the matching `choosing-*` file.
+- **Order:** the four domains first, because every pick-rule is a trade-off between them. Then follow the domain you are studying in the topic list of that same file, which says which topic files, service files and `choosing-*` files to read and in what order. One `choosing-*` file is added per area as it is studied.
+- **After:** practice exams. Record mistakes in the matching topic or `choosing-*` file.
 
 ## Files (in reading order)
 
 **Foundations**
 
 - [architecting-on-aws.md](architecting-on-aws.md): the four domains (secure, high-performing, resilient, cost-optimized), the design principle behind each, the rule that security is never traded away, and the topics studied so far listed by domain in reading order. Read when: you need what the exam evaluates, how to weigh trade-offs between requirements, or where to go next within a domain.
+
+**Secure**
+
+- [access-control-and-secrets.md](access-control-and-secrets.md): IAM policy evaluation logic, roles for workloads, Secrets Manager vs Parameter Store, and the least-privilege examples that combine IAM with other services. Read when: a question asks who may do what, how a workload gets permissions, or where a credential lives.
 
 **Choose between services**
 

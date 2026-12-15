@@ -81,7 +81,7 @@ So the application should retry a refused login with a fresh read of the secret,
 - [systems-manager.md](../aws-monitoring/systems-manager.md): Parameter Store is the cheaper alternative with no built-in rotation, and can read a Secrets Manager secret by path.
 - [choosing-secrets-and-configuration-services.md](../../aws-solutions-architect/choosing-secrets-and-configuration-services.md): the side-by-side comparison with Parameter Store and the "if the question says… pick" rules.
 - [choosing-security-and-monitoring-services.md](../../aws-data-engineering/choosing-security-and-monitoring-services.md): compares Secrets Manager with KMS and CloudHSM.
-- [iam.md](../aws-identity/iam.md): a role needs `secretsmanager:GetSecretValue` (and `kms:Decrypt` for a customer managed key) to read a secret. The [EC2 example](../aws-identity/iam.md#An%20EC2%20instance%20reading%20a%20database%20password) there shows the whole flow, from the role's credentials to the database login.
+- [iam.md](../aws-identity/iam.md): a role needs `secretsmanager:GetSecretValue` (and `kms:Decrypt` for a customer managed key) to read a secret. The [EC2 example](../../aws-solutions-architect/access-control-and-secrets.md#An%20EC2%20instance%20reading%20a%20database%20password) in access-control-and-secrets.md shows the whole flow, from the role's credentials to the database login.
 - [cloudtrail.md](../aws-monitoring/cloudtrail.md): records who read or changed each secret.
 - [lambda.md](../aws-compute/lambda.md): runs the rotation function, and is a typical consumer of a secret.
 - [rds.md](../aws-databases/rds.md): RDS credentials are the standard case for built-in rotation.

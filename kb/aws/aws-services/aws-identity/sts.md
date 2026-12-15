@@ -68,12 +68,12 @@ The credentials carry the permissions of the instance's role, and nothing is sto
 
 ## Example
 
-See [An EC2 instance reading a database password](iam.md#An%20EC2%20instance%20reading%20a%20database%20password) in the IAM file. An instance takes a role through STS, the SDK reads the credentials STS issued, and the app uses them to read a database password from Secrets Manager. The example covers the role's two policies, where the credentials come from, the code, and what the call does step by step.
+See [An EC2 instance reading a database password](../../aws-solutions-architect/access-control-and-secrets.md#An%20EC2%20instance%20reading%20a%20database%20password) in the access control and secrets file. An instance takes a role through STS, the SDK reads the credentials STS issued, and the app uses them to read a database password from Secrets Manager. The example covers the role's two policies, where the credentials come from, the code, and what the call does step by step.
 
 ## Related
 
-- [iam.md](iam.md): a role's trust policy decides who STS lets assume it, and its permissions policy decides what the returned credentials can do. Its [EC2 example](iam.md#An%20EC2%20instance%20reading%20a%20database%20password) shows an instance using STS credentials to read a database password.
+- [iam.md](iam.md): a role's trust policy decides who STS lets assume it, and its permissions policy decides what the returned credentials can do.
 - [choosing-secrets-and-configuration-services.md](../../aws-solutions-architect/choosing-secrets-and-configuration-services.md): the rule that an application gets an IAM role, and so STS credentials, and not stored AWS access keys.
 - [cloudtrail.md](../aws-monitoring/cloudtrail.md): records every STS call, so you can see who assumed which role and when.
 - [lambda.md](../aws-compute/lambda.md): a Lambda function runs with its execution role's temporary credentials, issued through STS.
-- [architecting-on-aws.md](../../aws-solutions-architect/architecting-on-aws.md): lists STS under the Secure domain, with IAM.
+- [access-control-and-secrets.md](../../aws-solutions-architect/access-control-and-secrets.md): covers STS with IAM and secrets for the exam, and holds the EC2 example of an instance using STS credentials to read a database password.
