@@ -12,7 +12,7 @@ It also includes **Parameter Store**, which holds configuration values and secre
 - **Run Command:** run a script on many instances at once, without SSH.
 - **Session Manager:** shell access with no open ports or SSH keys, logged in CloudTrail.
 - **Patch Manager:** patch instances on a schedule.
-- **Parameter Store:** stores configuration values and secrets for applications and pipelines (see [Parameter Store](#parameter-store)).
+- **Parameter Store:** stores configuration values and secrets for applications and pipelines (see [Parameter Store](#Parameter%20Store)).
 - **OpsCenter and Explorer:** collect operational issues (including from CloudWatch alarms) in one place.
 - **Automation runbooks:** fix common problems automatically, for example restart a service when an alarm fires. [Config](config.md) uses them for auto-remediation.
 - **Inventory:** what software is installed on each instance.

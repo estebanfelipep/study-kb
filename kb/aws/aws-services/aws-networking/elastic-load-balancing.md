@@ -10,7 +10,7 @@ Without one, each server is a single point of failure and a capacity limit: if i
 
 ### Where it sits
 
-A load balancer is a **regional resource**: one Region, one VPC, one name and one DNS name. It is **made of nodes**, one in each Availability Zone you enable, and each node sits in the subnet you chose for that AZ. See [vpc.md](vpc.md#regions-and-availability-zones) for how Regions, AZs and subnets relate.
+A load balancer is a **regional resource**: one Region, one VPC, one name and one DNS name. It is **made of nodes**, one in each Availability Zone you enable, and each node sits in the subnet you chose for that AZ. See [vpc.md](vpc.md#Regions%20and%20Availability%20Zones) for how Regions, AZs and subnets relate.
 
 ```
  Region us-east-1
