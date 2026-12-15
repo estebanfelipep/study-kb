@@ -378,6 +378,8 @@ _Avoid:_ SCD type 2
 
 **Structured outputs**: A Claude API mode that constrains the response to a schema. It adds first-request latency and input tokens, can still return non-matching output on a refusal or truncation, and can't be combined with prefilling. See [claude-api-foundations.md](ai/ai-engineering/claude-api-foundations.md).
 
+**STS**: AWS Security Token Service. The service that issues temporary credentials when an IAM role is assumed. See [sts.md](aws/aws-services/aws-identity/sts.md).
+
 **Subagent handoff**: Spawning a subagent in its own isolated context window with only the task description it needs, and getting back a summary. Keeps exploration out of the main context. See [prompt-and-context-engineering.md](ai/ai-engineering/prompt-and-context-engineering.md).
 
 **Survivorship**: The rules that decide which source wins for each field when records are merged into a golden record. See [unified-customer-data.md](data-engineering/unified-customer-data.md).
@@ -409,6 +411,8 @@ _Avoid:_ SCD type 2
 **Translation table**: The output of a discovery call: one row per item, holding the stakeholder statement, the constraint it implies, the architectural decision it forces, and the assumption to document. See [stakeholder-discovery.md](ai/ai-engineering/stakeholder-discovery.md).
 
 **Trust boundary**: The line between inputs someone else can write (untrusted) and what the system is allowed to do, set in the design document as the smallest actions and access the feature needs. In a multi-component app, every seam between components is one. See [design-document.md](ai/ai-engineering/design-document.md).
+
+**Trust policy**: The resource-based policy attached to an IAM role that says who may assume it. Only roles have one. See [iam.md](aws/aws-services/aws-identity/iam.md).
 
 **User simulation**: Directing an AI to impersonate a user and running it against the real agent under evaluation, to generate multi-turn test data. See [evaluation-plan.md](ai/ai-engineering/evals/evaluation-plan.md).
 

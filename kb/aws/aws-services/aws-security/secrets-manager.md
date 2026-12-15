@@ -38,7 +38,7 @@ So in practice they are never changed.
 ## Characteristics
 
 - **Named value:** a secret is named after what it is for, such as `booking/prod/db` (app, stage, database). Its value holds key-value pairs, such as a username and a password. The application reads it with the `GetSecretValue` call.
-- **Automatic rotation:** changes a secret and the password it protects together, on a schedule, using a Lambda function (see [Rotation and caching](#rotation-and-caching)). For RDS, Aurora, Redshift and DocumentDB credentials AWS provides the function; for any other secret you write it. For the **master user password of an RDS database**, **managed rotation** needs no function of yours.
+- **Automatic rotation:** changes a secret and the password it protects together, on a schedule, using a Lambda function (see [Rotation and caching](#Rotation%20and%20caching)). For RDS, Aurora, Redshift and DocumentDB credentials AWS provides the function; for any other secret you write it. For the **master user password of an RDS database**, **managed rotation** needs no function of yours.
 - **Versions and staging labels:** a secret keeps versions labeled `AWSPENDING` (the new one, while it is being set and tested), `AWSCURRENT` and `AWSPREVIOUS`, so rotation switches over without downtime.
 - **Always encrypted with KMS:** with the AWS managed key by default, or a customer managed key.
 - **Size:** up to about 64 KB per secret.
@@ -81,7 +81,7 @@ So the application should retry a refused login with a fresh read of the secret,
 - [systems-manager.md](../aws-monitoring/systems-manager.md): Parameter Store is the cheaper alternative with no built-in rotation, and can read a Secrets Manager secret by path.
 - [choosing-secrets-and-configuration-services.md](../../aws-solutions-architect/choosing-secrets-and-configuration-services.md): the side-by-side comparison with Parameter Store and the "if the question says… pick" rules.
 - [choosing-security-and-monitoring-services.md](../../aws-data-engineering/choosing-security-and-monitoring-services.md): compares Secrets Manager with KMS and CloudHSM.
-- [iam.md](../aws-identity/iam.md): a role needs `secretsmanager:GetSecretValue` (and `kms:Decrypt` for a customer managed key) to read a secret.
+- [iam.md](../aws-identity/iam.md): a role needs `secretsmanager:GetSecretValue` (and `kms:Decrypt` for a customer managed key) to read a secret. The [EC2 example](../aws-identity/iam.md#An%20EC2%20instance%20reading%20a%20database%20password) there shows the whole flow, from the role's credentials to the database login.
 - [cloudtrail.md](../aws-monitoring/cloudtrail.md): records who read or changed each secret.
 - [lambda.md](../aws-compute/lambda.md): runs the rotation function, and is a typical consumer of a secret.
 - [rds.md](../aws-databases/rds.md): RDS credentials are the standard case for built-in rotation.

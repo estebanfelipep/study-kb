@@ -51,7 +51,7 @@ AWS account
 | **Group** | A set of users | None: you can't sign in as a group | Attach a policy once and every member gets it |
 | **Role** | An identity that whoever needs it **assumes** | Temporary | AWS services (a Glue job), applications and federated users. An EC2 instance gets its role through an instance profile, so no keys are stored on it |
 
-Not any entity can assume a role: the role's **trust policy** names who may (see [Roles: who can assume them](#roles-who-can-assume-them)).
+Not any entity can assume a role: the role's **trust policy** names who may (see [Roles: who can assume them](#Roles%20who%20can%20assume%20them)).
 
 **A service that needs permissions: user or role?** Where it runs decides:
 
@@ -273,6 +273,115 @@ Whether one allow is enough or both are needed depends on whether the instance a
 - **Different accounts:** both policies must allow it, as in the cross-account diagram above.
 - **Either way:** an explicit deny in any policy blocks the request.
 
+### An EC2 instance reading a database password
+
+An application on an EC2 instance needs the password of an RDS database. The password is stored in [Secrets Manager](../aws-security/secrets-manager.md) as the secret `booking/prod/db`, so it is never in the code or on the instance. The instance runs as the role `booking-app-role`, through an instance profile.
+
+````
+ EC2 instance (role "booking-app-role", through an instance profile)
+ │
+ │ 1. EC2 takes the role. STS issues temporary credentials:
+ │    key ID, secret, session token, expiration
+ │
+ │ 2. The app calls GetSecretValue. The SDK signs it with those
+ │    credentials, read from the instance metadata service
+ ▼
+ Secrets Manager ── checks the role's permissions ──▶ DB password
+ │
+ │ 3. The app logs in to RDS with that password
+ ▼
+ RDS
+````
+
+#### The role's two policies
+
+The role carries two policies, as described under [Roles: who can assume them](#Roles%20who%20can%20assume%20them):
+
+- **Trust policy:** names `ec2.amazonaws.com`, so [STS](sts.md) lets the EC2 service take the role. This is the policy shown in that section.
+- **Permissions policy:** allows the two reads the app needs and nothing else:
+
+````json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-1:111122223333:secret:booking/prod/db-AbCdEf"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "arn:aws:kms:us-east-1:111122223333:key/<secret-key-id>"
+    }
+  ]
+}
+````
+
+The `kms:Decrypt` statement is needed only when the secret is encrypted with a customer managed key. With the AWS managed key for Secrets Manager it can be left out.
+
+#### Where the credentials come from
+
+Two different things provide them, at two different steps, and **nothing in the app's code asks for them**:
+
+| | What it is | Role here |
+| --- | --- | --- |
+| [STS](sts.md) | The AWS service that issues the credentials | EC2 gets them when it takes the role, and again before each expiration. The app never sees this. |
+| Instance metadata service | A local endpoint on the instance, at `169.254.169.254` | Serves the current credentials to whatever runs on the instance. This is what the SDK reads. |
+
+What STS returns (a key ID, a secret, a session token and an expiration), the calls it offers and how an assumption works are in [sts.md](sts.md).
+
+#### What happens when the app reads the secret
+
+The app's code is short, and nothing in it mentions credentials (Node, with the AWS SDK for JavaScript v3):
+
+````js
+import {
+  SecretsManagerClient,
+  GetSecretValueCommand,
+} from "@aws-sdk/client-secrets-manager";
+
+const client = new SecretsManagerClient({ region: "us-east-1" });
+
+const response = await client.send(
+  new GetSecretValueCommand({ SecretId: "booking/prod/db" })
+);
+
+const { username, password } = JSON.parse(response.SecretString);
+// username and password are what the app uses to log in to RDS
+````
+
+The call to follow is `client.send(GetSecretValueCommand)`:
+
+````
+ Before the command (EC2 and the SDK, not the command)
+   EC2 ── assumes the role ──▶ STS ──▶ temporary credentials
+   The credentials are served by the instance metadata service.
+
+ During client.send(GetSecretValueCommand)
+   1. The SDK gets the credentials from the instance metadata service
+      (not from STS), and caches them until they near expiry.
+   2. It signs the GetSecretValue request with them.
+   3. The request goes to Secrets Manager, which:
+        - verifies the signature and the session token
+        - checks the role's permissions policy (and the secret's own
+          policy, and KMS if the key is a customer managed one)
+        - returns the secret's value
+````
+
+The `GetSecretValue` call makes one request, to Secrets Manager, signed with those credentials. **Secrets Manager checks the role's permissions policy, not STS,** before it returns the secret. Once the credentials are issued, STS is not in the request path again: it stands in front of the role when the role is assumed, and never between the role and the target service.
+
+#### Two separate logins
+
+The app holds two logins, each with its own lifetime:
+
+| | Gets the app into | Issued by | Refreshed by |
+| --- | --- | --- | --- |
+| Role credentials | AWS APIs, such as Secrets Manager | [STS](sts.md) | EC2, with STS, before they expire. The SDK re-reads them. |
+| Database password | The [RDS](../aws-databases/rds.md) database | Stored in Secrets Manager | The rotation function, on the schedule set for the secret |
+
+The role credentials never reach the database, and the password never calls AWS. Without the role, the instance would need an access key stored on it to authenticate to Secrets Manager, which is the long-term secret the setup was meant to remove.
+
 ### Best practices
 
 - **Don't use the root user for daily operations.** It has unlimited power over the account, so if it is attacked the damage is total. Create an identity with only the permissions the daily work needs, and use that instead.
@@ -291,3 +400,6 @@ Whether one allow is enough or both are needed depends on whether the instance a
 - [cloudtrail.md](../aws-monitoring/cloudtrail.md): for data access monitoring, IAM sets the permissions and CloudTrail logs how they're used, including denied calls.
 - [glue.md](../aws-analytics/glue.md): each Glue job runs as its own IAM role, scoped to the bucket prefixes it reads and writes (least privilege), and each Glue crawler runs with an IAM role that grants it read access to the data it scans.
 - [bedrock-poc.md](../../aws-ai-engineering/bedrock-poc.md): a Bedrock PoC grants Bedrock access through least-privilege IAM roles and policies from day one.
+- [sts.md](sts.md): STS checks a role's trust policy and returns the temporary credentials that carry the role's permissions.
+- [secrets-manager.md](../aws-security/secrets-manager.md): a role needs `secretsmanager:GetSecretValue` on a secret to read it, as in the EC2 example above, where the secret holds an RDS password.
+- [rds.md](../aws-databases/rds.md): the database in the EC2 example. The app logs in to it with the password from the secret, not with its role's credentials.

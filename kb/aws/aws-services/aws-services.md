@@ -15,7 +15,7 @@ Every service file has the same shape: **What it is**, **Characteristics**, **Ex
 **Foundations** that almost every other service relies on
 
 - [aws-general-services/](aws-general-services/aws-general-services.md): services that belong to two or more categories (S3). Read when: the service is used across many parts of an architecture.
-- [aws-identity/](aws-identity/aws-identity.md): IAM. Read when: you need how users, roles and services get permissions.
+- [aws-identity/](aws-identity/aws-identity.md): IAM and STS. Read when: you need how users, roles and services get permissions, or how temporary credentials are issued.
 - [aws-networking/](aws-networking/aws-networking.md): VPC, subnets, Regions and Availability Zones, VPC endpoints, security groups, network ACLs, Elastic Load Balancing, Site-to-Site VPN and CloudFront. Read when: you need how resources are kept off the public internet, how traffic is spread across AZs, or how a CDN caches in front of an origin.
 
 **The pipeline,** from sources to delivery

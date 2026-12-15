@@ -28,6 +28,7 @@ This is where to go after the four domains. Each topic is listed under the domai
 **Who can access: permissions logic**
 
 - [iam.md](../aws-services/aws-identity/iam.md): the permissions logic behind every Secure question: identity-based vs resource-based policies, explicit deny, cross-account access and role trust policies.
+- [sts.md](../aws-services/aws-identity/sts.md): what an assumed role hands back (key ID, secret, session token and expiration), so nothing long-term is stored.
 
 **Protect data**
 

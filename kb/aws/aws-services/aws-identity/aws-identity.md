@@ -1,6 +1,6 @@
 # aws-identity — index
 
-Permission and identity management.
+Permission and identity management, and the temporary credentials roles hand out.
 
 ## How to read this folder
 
@@ -11,3 +11,4 @@ Permission and identity management.
 ## Files
 
 - [iam.md](iam.md): IAM users, groups, roles and policies, least privilege, and how IAM secures pipeline jobs. Read when: you need how a job or user gets permission to call AWS services.
+- [sts.md](sts.md): STS's temporary credentials, its main calls (`AssumeRole`, SAML, web identity, `GetCallerIdentity`) and how an assumption works. Read when: you need what a role hands back when it is assumed, or how long the credentials last.
