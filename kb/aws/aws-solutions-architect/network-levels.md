@@ -89,6 +89,7 @@ Region
 ## VPC
 
 The VPC's boundary is where paths in and out are created. A gateway or endpoint decides whether a path exists at all.
+- [Amazon/AWS VPC (Virtual Private Cloud) Basics | VPC Tutorial | AWS for Beginners](https://www.youtube.com/watch?v=7_NNlnH7sAg)
 
 ```
                  ┌──────────────────────── VPC ────────────────────┐
@@ -185,6 +186,7 @@ A subnet is public, private or isolated only because of its route table. A NACL 
 	- Return traffic needs its own rule, usually the ephemeral ports 1024–65535. One NACL per subnet, and one NACL can cover many subnets. 
 	- **Default:** the default NACL **allows all**, and a custom NACL **denies all**.
 - **NAT (Network address translation) gateway:** outbound-only internet for private subnets, so nothing on the internet can start a connection in. It sits in a public subnet with an Elastic IP. Create one per AZ for availability.
+	- **Purpose:** it is the bridge between a private subnet and the internet. **It lives in a public subnet because** that is where it can reach the internet, and the private subnet's route table sends `0.0.0.0/0` to it. Private resources can start connections out, such as for updates or third-party APIs, and replies come back, but nothing on the internet can start a connection in. Traffic between your own subnets doesn't use it, because that goes over the local route.
 
 ## Network interface
 
