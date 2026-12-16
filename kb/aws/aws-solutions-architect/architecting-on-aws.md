@@ -25,6 +25,11 @@ This is where to go after the four domains. Each topic is listed under the domai
 
 ### Secure
 
+**The map of checks**
+
+- [security-checks.md](security-checks.md): implements "protect data in transit and at rest" with layers: it places every network, identity and audit check at its level, so a question can be answered by finding the level that does the job. Read it first, before the topics below.
+- [network-levels.md](network-levels.md): takes the network checks from that map in depth: it shows what sits at each level from the edge to the data, so "which control filters this traffic" becomes "which level is it at". Read when: a question is about reaching, or being kept away from, a resource.
+
 **Access control and secrets**
 
 - [access-control-and-secrets.md](access-control-and-secrets.md): who may do what and where credentials live: IAM policy evaluation, roles for workloads, Secrets Manager vs Parameter Store, and the least-privilege examples that combine them. Read when: a question asks who can access a resource, how a workload gets permissions, or where a secret is stored.

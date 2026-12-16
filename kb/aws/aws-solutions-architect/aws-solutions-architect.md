@@ -18,6 +18,8 @@ Read [aws-services](../aws-services/aws-services.md) instead for how an individu
 
 **Secure**
 
+- [security-checks.md](security-checks.md): every security check a request can meet, from the organization and the edge down to the data, level by level: the identity and detect-and-audit checks (the network checks point to network-levels.md), their defaults, and three requests followed through all the checks. Read when: a question asks which control stops or records something, what a control does by default, or where in the path a check sits.
+- [network-levels.md](network-levels.md): how the network is put together level by level, from the edge to the data: what each level contains, what connects to what, which network controls work there, and a diagram for each level. Read when: a question asks where a gateway, endpoint, route table, NACL or security group sits, or how traffic reaches a resource.
 - [access-control-and-secrets.md](access-control-and-secrets.md): IAM policy evaluation logic, roles for workloads, Secrets Manager vs Parameter Store, and the least-privilege examples that combine IAM with other services. Read when: a question asks who may do what, how a workload gets permissions, or where a credential lives.
 
 **Choose between services**
