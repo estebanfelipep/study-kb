@@ -144,17 +144,73 @@ Route tables, NACLs and security groups are all **created in the VPC**, but each
 
 A load balancer is **created at the VPC level**: it belongs to one VPC, and you extend it across several AZs by enabling one subnet in each. Its nodes, one per enabled AZ, sit in those subnets. It is the entry point that sits inside the VPC, internet-facing or internal, and it forwards to targets in private subnets.
 
-```
-Internet-facing
-  Internet ──► ALB (public subnets) ──► app (private subnets)
+A load balancer has one or more **listeners**, each listener holds **rules**, and each rule points at a **target group**. When a request arrives, the load balancer decides where it goes in two steps. The request's **conditions** pick a **target group**, and then the **health** of its targets decides which ones can receive the request.
 
-Internal
-  App tier ──► internal load balancer (private IPs) ──► next tier
+```
+                    ┌───────────────┐
+                    │ Load balancer │
+                    └───────┬───────┘
+          ┌─────────────────┴──────────────────┐
+          ▼                                    ▼
+┌───────────────────┐     ┌─────────────────────────────────────────┐
+│ Listener          │     │ Listener                                │
+│ Rule              │     │      Rule 1                Rule 2       │
+└─────────┬─────────┘     └─────────┬─────────────────────┬─────────┘
+          │                         │                     │
+          ▼                         ▼                     ▼
+┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐     ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐ ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
+╎ Target group 1    ╎     ╎ Target group 2    ╎ ╎ Target group 3    ╎
+╎  Target           ╎     ╎  Target           ╎ ╎  Target *         ╎
+╎  Target           ╎     ╎  Target           ╎ ╎  Target           ╎
+╎  Health check     ╎     ╎  Target *         ╎ ╎  Target           ╎
+└╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘     ╎  Health check     ╎ ╎  Health check     ╎
+                          └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘ └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
+
+* One target can belong to more than one target group.
 ```
 
+- Sources
+	- [Create an Application Load Balancer (ALB) in AWS | AWS Elastic Load Balancing Tutorial for Beginners](https://www.youtube.com/watch?v=ZGGpEwThhrM)
+	- [Route Traffic to Multiple Target Groups using Load Balancer Listener Rules | AWS Load Balancing](https://www.youtube.com/watch?v=0XMsnAgHXoo)
+- At its most basic setup (only one target group set up) a load balancer would route traffic to the target instances based on the health of each of them but it could also be configured so it routes traffic based on other conditions, such as request method and more.
+- **Listener:** accepts connections on a protocol and port, such as HTTPS 443. It holds the rules, so it is where the conditions live: the listener decides which target group a request goes to.
+- **Rules:** checked in priority order, and the first match wins. A condition can be the path, host name, header, query string or request method, and a default rule catches everything else. The action sends the request to a target group (or redirects it, or returns a fixed response). Different rules can point at different target groups.
+- **Target group:** the set of targets a listener rule forwards to. A target can be an EC2 instance, an IP address, a Lambda function (behind an ALB) or even another load balancer (an NLB can forward to an ALB). Each target group has its own health check, and traffic goes only to targets that pass it. Traffic is spread across the healthy targets: health decides which are eligible, and the load balancer doesn't send everything to a single one.
 - **Placement:** **internet-facing** (in public subnets, with public DNS) or **internal** (private IPs only).
 - **Security group:** an ALB allows 443 from `0.0.0.0/0` or from the CloudFront prefix list, and sends outbound traffic to the app's group. An NLB's groups are optional. Without one, the target's group sees the client IP and must allow it.
 - **TLS listener:** uses an ACM certificate, and a security policy sets the allowed TLS versions and ciphers. Redirect 80 to 443.
+
+### Auto Scaling group
+
+An **Auto Scaling group** (ASG) keeps a fleet of EC2 instances at the size you want. The load balancer spreads traffic across the targets, and the ASG decides how many targets exist. It is the usual way targets get into a target group: the ASG is attached to the target group, so new instances register themselves and terminated ones are removed.
+
+- Sources:
+	- [Create an Auto Scaling Group that Works with an Application Load Balancer | Beginner AWS Tutorials](https://www.youtube.com/watch?v=KNr3Kq7cah8)
+
+```
+                    ┌───────────────┐
+                    │ Load balancer │
+                    └───────┬───────┘
+                            ▼
+                    ┌───────────────┐
+                    │ Target group  │
+                    └───────┬───────┘
+                            │ instances register and deregister
+┌───────────────────────────┴─────────────────────────────────┐
+│ Auto Scaling group (min 2, desired 4, max 8)                │
+│                                                             │
+│  ┌─────────────────────┐        ┌─────────────────────┐     │
+│  │ AZ A, private subnet│        │ AZ B, private subnet│     │
+│  │  Instance  Instance │        │  Instance  Instance │     │
+│  └─────────────────────┘        └─────────────────────┘     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+- **Placement:** the group is created in a VPC and given subnets, normally one private subnet per AZ. It launches instances across those AZs and keeps them balanced.
+- **Launch template:** the **blueprint** for the instances. You define it when you create the group, and the ASG launches a new instance from it each time one is needed, whether to reach the desired size, replace an unhealthy instance or scale out. It says what each instance looks like: AMI, instance type, security groups, IAM role and user data, so every instance the group creates is identical. The security group in the template is the one the app tier uses, so the ALB's group can reference it.
+- **Size:** a minimum, a desired capacity and a maximum. The group never goes outside the minimum and maximum.
+- **Scaling policies:** change the desired capacity automatically. **Target tracking** holds a metric near a value, such as average CPU at 50%. **Step** scaling reacts to CloudWatch alarm thresholds. **Scheduled** scaling changes the size at set times.
+- **Health checks:** by default the group replaces an instance that fails its EC2 status checks. Turn on the **ELB** health check type, and it also replaces an instance that fails the target group's health check.
 
 ## Subnet and Availability Zone
 
