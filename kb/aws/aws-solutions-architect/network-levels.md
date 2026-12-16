@@ -176,6 +176,7 @@ A subnet is public, private or isolated only because of its route table. A NACL 
 
 - **Availability Zone:** not a filter but an isolation boundary. A failure stays inside one AZ, so spread each tier across at least two. A subnet lives in exactly one AZ, and traffic between AZs is charged.
 - **Route table:** created in the VPC and applied at the subnet. A subnet has exactly one, and one table can serve many subnets. Associating a subnet with another table replaces its old one. It decides where traffic can go. Public means a route `0.0.0.0/0` to the internet gateway. Private means a route to a NAT gateway. Isolated means no route out. **Default:** a subnet uses the VPC's **main** route table.
+	- Works like a directory: each route maps a destination range (a CIDR) to a target, and the **most specific match wins**. A packet for `10.0.3.15` matches both `10.0.0.0/16` (`local`) and `0.0.0.0/0` (NAT gateway), and goes `local` because the `/16` is more specific. With no matching route there is no path.
 - **NACL (Network access control list):** 
 	- [What Are NACLs in AWS? A Beginner's Guide to Subnet Security](https://www.youtube.com/watch?v=t4ZUhxBmVJM)
 	- Created in the VPC and applied at the subnet.
