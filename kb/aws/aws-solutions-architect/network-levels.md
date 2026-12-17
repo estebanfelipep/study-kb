@@ -118,7 +118,12 @@ Route tables, NACLs and security groups are all **created in the VPC**, but each
 
 - **Internet gateway:** creates the internet path, in both directions. The instance also needs a public IPv4 address or Elastic IP (or an IPv6 address). **Default:** the default VPC has one attached, a custom VPC has none.
 - **Virtual private gateway, Transit Gateway, Direct Connect:** paths to on-premises networks and other VPCs. Transit Gateway route tables can keep VPCs isolated from each other.
-- **VPC endpoints:** **gateway** endpoints (S3, DynamoDB) are free and added as a route-table entry. **Interface** endpoints (most other services) are an ENI with a security group, billed per hour.
+- **VPC endpoints:** a private path from the VPC to an AWS service that lives outside it. There are two types, gateway and interface.
+	- **Problem it solves:** S3, DynamoDB and most other AWS services are Region-level services with public endpoints. Without an endpoint, a private subnet reaches them through a NAT gateway and the internet gateway, so the traffic leaves the VPC for the service's public address, and you pay NAT data processing. An endpoint keeps the traffic on the AWS network and needs no NAT or internet path.
+	- **Gateway endpoint:** for **S3 and DynamoDB only**. It is free and works as an entry in the route table that sends the service's traffic to the endpoint. It has no security group and can't be reached from outside the VPC.
+	- **Interface endpoint:** for most other services, built on **PrivateLink** (below). It is an ENI with a private IP and a security group in your subnet, and the service's name resolves to that IP. It is billed per hour plus per GB, and on-premises or peered networks can reach it over VPN or Direct Connect.
+	- **Not permission:** an endpoint adds a path and grants nothing. IAM still has to allow the call, and an endpoint policy can limit what goes through it.
+- **PrivateLink:** the technology behind interface endpoints. A provider exposes **one service** behind an NLB, and a consumer VPC, in the same or another account, reaches it through an interface endpoint. AWS services work the same way, which is why most are reached through interface endpoints. It decides which other networks reach in: only that one service, never the whole VPC.
 - **Peering:** 
 	- [VPC Peering in AWS | Hands-On Tutorial for Beginners in Cloud Computing](https://www.youtube.com/watch?v=ZFe70EZqU18)
 	- a way to connect two VPCs so that their services can talk to each other. It decides which other networks reach in. It is **not transitive**, CIDRs can't overlap, and both sides need routes.
@@ -134,7 +139,6 @@ Route tables, NACLs and security groups are all **created in the VPC**, but each
 	  ````
 	- Useful when trying to connect services across regions or even across accounts 
 	- A peering relationship only works between two VPCs. In case you want more VPCs in the system, you need to create more peering connections. 
-- **PrivateLink:** decides which other networks reach in by exposing **one service** behind an NLB.
 - **Network Firewall:** stateful and stateless rules, domain filtering and intrusion prevention, for the traffic that route tables send through its endpoints. **Default:** not in the path until you route traffic through it.
 - **Route 53 Resolver and DNS Firewall:** the Resolver is the VPC's own DNS server (VPC base + 2) that your workloads ask. DNS Firewall blocks lookups of malicious or unapproved domains.
 - **VPC link:** lets API Gateway reach private backends through PrivateLink. REST APIs reach an NLB or an ALB, and HTTP APIs reach an ALB, an NLB or Cloud Map.
@@ -235,7 +239,9 @@ A subnet is public, private or isolated only because of its route table. A NACL 
 - **Route table:** created in the VPC and applied at the subnet. A subnet has exactly one, and one table can serve many subnets. Associating a subnet with another table replaces its old one. It decides where traffic can go. Public means a route `0.0.0.0/0` to the internet gateway. Private means a route to a NAT gateway. Isolated means no route out. **Default:** a subnet uses the VPC's **main** route table.
 	- Works like a directory: each route maps a destination range (a CIDR) to a target, and the **most specific match wins**. A packet for `10.0.3.15` matches both `10.0.0.0/16` (`local`) and `0.0.0.0/0` (NAT gateway), and goes `local` because the `/16` is more specific. With no matching route there is no path.
 - **NACL (Network access control list):** 
-	- [What Are NACLs in AWS? A Beginner's Guide to Subnet Security](https://www.youtube.com/watch?v=t4ZUhxBmVJM)
+	- Resources
+		- [What Are NACLs in AWS? A Beginner's Guide to Subnet Security](https://www.youtube.com/watch?v=t4ZUhxBmVJM)
+		- [Lecture on academind infinite](https://infinite.academind.com/courses/aws-solutions-architect-associate/ee363883-6ac0-4177-86f7-2241c32f8b70)
 	- Created in the VPC and applied at the subnet.
 	- Controls the access at the subnet level 
 	- Stateless allow **and deny** rules, numbered, lowest first, and the first match wins. 
