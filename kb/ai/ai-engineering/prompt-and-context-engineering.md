@@ -172,7 +172,7 @@ Modern LLMs can handle long contexts, but limits remain, especially for latency-
 
 ### Compaction strategies
 
-Compaction shrinks a long conversation history to fit the context window, cutting cost and latency. It trims the history while trying to keep the most important context. For how it differs from the summarized-memory scope of an agent, see [summarized memory vs compaction](agent-orchestration.md#summarized-memory-vs-compaction).
+Compaction shrinks a long conversation history to fit the context window, cutting cost and latency. It trims the history while trying to keep the most important context. For how it differs from the summarized-memory scope of an agent, see [summarized memory vs compaction](agent-orchestration.md#Summarized%20memory%20vs%20compaction).
 
 | Strategy | How it works | Trade-off |
 |---|---|---|
