@@ -29,7 +29,7 @@ Pick one option per row. The rows don't constrain each other.
 | Reasoning mode | Off, on (reason before answering) | Per request |
 | Prompting mode | Zero-shot, one-shot, multi-shot | Per request |
 
-- **Reasoning mode:** whether the model reasons before it answers. It earns its cost on hard, multi-step problems and is wasted on lookups and classification. [Extended thinking](#extended-thinking) is how it is turned on per request.
+- **Reasoning mode:** whether the model reasons before it answers. It earns its cost on hard, multi-step problems and is wasted on lookups and classification. [Extended thinking](#Extended%20thinking) is how it is turned on per request.
 - **Prompting mode:** the levers trade against model choice. A more capable model often succeeds zero-shot on a task where a smaller model needs a few examples to match the structure, so adding examples can let a cheaper model do the job. The modes themselves are in [prompt-and-context-engineering.md](prompt-and-context-engineering.md).
 
 **Rule of thumb:** pick the smallest model, the simplest reasoning and the simplest prompting that meet your eval, and add capability only where the eval says you need it.
@@ -150,7 +150,7 @@ Each image costs `⌈width / 28⌉ × ⌈height / 28⌉` visual tokens, and the 
 | 1000 × 800 photo | 36 × 29 | 1,044 |
 | 4000 × 3000 original | 143 × 108 | 15,444, before the model's per-image ceiling applies |
 
-A high-resolution original on the newest models can cost many times what a thumbnail costs in a test set. Run the formula against the **largest input you expect in production**, not the inputs you have on hand. Compare with [token counting](prompt-and-context-engineering.md#prompt-caching-and-token-counting) for checking a whole request.
+A high-resolution original on the newest models can cost many times what a thumbnail costs in a test set. Run the formula against the **largest input you expect in production**, not the inputs you have on hand. Compare with [token counting](prompt-and-context-engineering.md#Prompt%20caching%20and%20token%20counting) for checking a whole request.
 
 ### Prompting for images
 

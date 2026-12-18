@@ -194,7 +194,7 @@ Scope follows the shape of the session, not what is easiest to implement. In-con
 
 ### Summarized memory vs compaction
 
-Both use an LLM call to condense history, and both are lossy: the agent sees only what the summary kept. Summarized memory is the same technique as [recursive summarization](prompt-and-context-engineering.md#compaction-strategies), used at a different point:
+Both use an LLM call to condense history, and both are lossy: the agent sees only what the summary kept. Summarized memory is the same technique as [recursive summarization](prompt-and-context-engineering.md#Compaction%20strategies), used at a different point:
 
 | | Compaction | Summarized memory |
 | --- | --- | --- |

@@ -134,14 +134,14 @@ Mixing your data in at an earlier stage is why Nova Forge forgets less: the doma
 
 **Problem:** Foundation models have knowledge cutoffs and lack access to your specific or proprietary information, leading to outdated responses or hallucinations.
 
-***Solution:*** RAG connects foundation models with external knowledge sources, retrieving relevant information to ground responses in factual sources. It usually relies on a vector database for semantic search, often alongside a keyword index for BM25 (see [The RAG pipeline](#the-rag-pipeline)), and it is used to enrich the context of an LLM.
+***Solution:*** RAG connects foundation models with external knowledge sources, retrieving relevant information to ground responses in factual sources. It usually relies on a vector database for semantic search, often alongside a keyword index for BM25 (see [The RAG pipeline](#The%20RAG%20pipeline)), and it is used to enrich the context of an LLM.
 
 **Components:** RAG systems rely on five essential components that work together to transform raw information into contextually relevant responses.
 
-1. Document processing: Chunks knowledge while maintaining context (see [Chunking](#chunking))
-2. Embedding models: Converts text to mathematical vectors (see [Semantic search](#2-semantic-search-embeddings))
+1. Document processing: Chunks knowledge while maintaining context (see [Chunking](#Chunking))
+2. Embedding models: Converts text to mathematical vectors (see [Semantic search](#2.%20Semantic%20search%20%28embeddings%29))
 3. Vector storage: Efficiently stores and searches vectors
-4. Query processing: Matches user questions to relevant content (see [Searching](#searching) and [Reranking](#reranking))
+4. Query processing: Matches user questions to relevant content (see [Searching](#Searching) and [Reranking](#Reranking))
 5. Response generation: Combines retrieved context with queries
 
 ### Two forms: classical RAG and agentic search

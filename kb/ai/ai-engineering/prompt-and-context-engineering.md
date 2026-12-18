@@ -145,7 +145,7 @@ When a prompt fails, the type of failure says which technique is missing. Reword
 | Output in the wrong shape              | An output constraint                                                                                     |
 | Drift across turns                     | A fuller system prompt: it is underspecified                                                             |
 | A hallucinated structure               | Few-shot examples                                                                                        |
-| Untested inputs still break the parser | Move output control into the API with [structured outputs](claude-api-foundations.md#structured-outputs) |
+| Untested inputs still break the parser | Move output control into the API with [structured outputs](claude-api-foundations.md#Structured%20outputs) |
 
 #### Readability modeling
 

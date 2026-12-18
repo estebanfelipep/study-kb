@@ -67,7 +67,7 @@ An MCP server is a process that exposes three things to any MCP client. When Cla
 
 ### Context cost of connecting a server
 
-Each connected server adds its tool definitions to the context window whether or not the tools get used. Connect deliberately and control loading cost. When tool selection starts degrading after a fixed number of turns, look at the window first, not the schema: see [prompt-and-context-engineering.md](prompt-and-context-engineering.md#why-a-long-context-is-a-problem).
+Each connected server adds its tool definitions to the context window whether or not the tools get used. Connect deliberately and control loading cost. When tool selection starts degrading after a fixed number of turns, look at the window first, not the schema: see [prompt-and-context-engineering.md](prompt-and-context-engineering.md#Why%20a%20long%20context%20is%20a%20problem).
 
 ### Transports
 

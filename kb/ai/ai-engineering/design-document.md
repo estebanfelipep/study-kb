@@ -33,8 +33,8 @@ A Claude application moves through the same lifecycle as any engineered system, 
 | 2   | Design       | Choose the platform, the model and the trust boundaries | This file                                                                                                                                            |
 | 3   | Build        | Write the agent, tools and prompts                      | [agent-orchestration.md](agent-orchestration.md), [tool-use.md](tool-use.md), [prompt-and-context-engineering.md](prompt-and-context-engineering.md) |
 | 4   | Test         | Evals, unit, integration and end-to-end checks          | [evals.md](evals/evals.md)                                                                                                                           |
-| 5   | Deploy       | Pin the version, gate promotion on the eval             | [Pin what ships](#pin-what-ships) below                                                                                                              |
-| 6   | Operate      | Instrument cost, latency and errors; enforce guardrails | [Cost and latency budget in detail](#cost-and-latency-budget-in-detail), [Security is layered](#security-is-layered)                                 |
+| 5   | Deploy       | Pin the version, gate promotion on the eval             | [Pin what ships](#Pin%20what%20ships) below                                                                                                              |
+| 6   | Operate      | Instrument cost, latency and errors; enforce guardrails | [Cost and latency budget in detail](#Cost%20and%20latency%20budget%20in%20detail), [Security is layered](#Security%20is%20layered)                                 |
 | 7   | Iterate      | Feed production findings back into requirements         | [hill-climb-lifecycle.md](evals/hill-climb-lifecycle.md)                                                                                             |
 
 ## The design document
