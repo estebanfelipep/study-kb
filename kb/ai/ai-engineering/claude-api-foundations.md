@@ -267,4 +267,4 @@ Prefilling starts the response for Claude. A schema constrains the **whole** res
 - [design-document.md](design-document.md): the eval and cost-and-latency-budget practice that tells you which model and reasoning mode are enough, with the levers (model, context size, tool calls, streaming, caching) that budget is tuned with.
 - [genai-poc.md](genai-poc.md): the PoC's model selection and evaluation step is where the cost, latency and capability trade-off between tiers gets decided.
 - [core-concepts.md](../core-concepts.md): the vendor-neutral view of integrating and adapting foundation models, of which calling Claude over its API is one case.
-- [hill-climb-lifecycle.md](evals/hill-climb-lifecycle.md): the "smallest model that meets your eval" rule is applied there as thresholds that must be met before launch, then hill climbed.
+- [google-lifecycle.md](google-lifecycle.md): the "smallest model that meets your eval" rule is applied there as thresholds that must be met before launch, then hill climbed.

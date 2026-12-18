@@ -1,6 +1,6 @@
 # Design document
 
-This file covers how to decide what "right" means before building an LLM feature, with a design document: success criteria, failure handling (retriable vs terminal errors, tool errors), a cost and latency budget (what to measure and the levers), and a trust boundary (prompt injection, least privilege, regulated-industry scoping, seams between components). It also covers the other design-stage choice, the deployment platform and pinning the model version, and where the document sits in the lifecycle of a Claude application.
+This file covers how to decide what "right" means before building an LLM feature, with a design document: success criteria, failure handling (retriable vs terminal errors, tool errors), a cost and latency budget (what to measure and the levers), and a trust boundary (prompt injection, least privilege, regulated-industry scoping, seams between components). It also covers the other design-stage choice, the deployment platform and pinning the model version.
 
 ## Sources
 
@@ -21,21 +21,7 @@ This file covers how to decide what "right" means before building an LLM feature
   2  model-based evaluation    <--->  LLM judge, calibrated
 ```
 
-The design document sits **before** the build, next to PoC scoping. The judge, in [rubrics-and-llm-judge.md](evals/rubrics-and-llm-judge.md), is one way to run the PoC's evaluation at scale.
-
-## Where it sits in the lifecycle
-
-A Claude application moves through the same lifecycle as any engineered system, with the model work mapped onto it:
-
-| #   | Stage        | What happens                                            | Where the KB covers it                                                                                                                               |
-| --- | ------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Requirements | Capture functional and infrastructure needs             | [stakeholder-discovery.md](stakeholder-discovery.md)                                                                                                 |
-| 2   | Design       | Choose the platform, the model and the trust boundaries | This file                                                                                                                                            |
-| 3   | Build        | Write the agent, tools and prompts                      | [agent-orchestration.md](agent-orchestration.md), [tool-use.md](tool-use.md), [prompt-and-context-engineering.md](prompt-and-context-engineering.md) |
-| 4   | Test         | Evals, unit, integration and end-to-end checks          | [evals.md](evals/evals.md)                                                                                                                           |
-| 5   | Deploy       | Pin the version, gate promotion on the eval             | [Pin what ships](#Pin%20what%20ships) below                                                                                                              |
-| 6   | Operate      | Instrument cost, latency and errors; enforce guardrails | [Cost and latency budget in detail](#Cost%20and%20latency%20budget%20in%20detail), [Security is layered](#Security%20is%20layered)                                 |
-| 7   | Iterate      | Feed production findings back into requirements         | [hill-climb-lifecycle.md](evals/hill-climb-lifecycle.md)                                                                                             |
+The judge, in [rubrics-and-llm-judge.md](evals/rubrics-and-llm-judge.md), is one way to run the PoC's evaluation at scale.
 
 ## The design document
 
@@ -211,11 +197,13 @@ Pinning is the deploy stage's gate: promote a new version only when it passes th
 
 ## Related
 
+- [ai-app-lifecycle.md](ai-app-lifecycle.md): the design document belongs to the Design and build stage of the lifecycle, after requirements. That file orders the stages and shows where this one sits, and where the PoC fits across them.
 - [genai-poc.md](genai-poc.md): the AWS-sourced PoC method. Its success metrics (phase 3), requirements analysis, responsible AI controls (phase 4) and model-based evaluation each overlap one part of the design document or the judge, as the diagram above maps. It has no equivalent of failure handling, and it only names model-based evaluation without saying how to calibrate it, which [rubrics-and-llm-judge.md](evals/rubrics-and-llm-judge.md) does. It also covers what comes after the build: packaging it as a reusable accelerator.
 - [stakeholder-discovery.md](stakeholder-discovery.md): the step before this one. A discovery call's translation table supplies the design document's budget ("must cost"), trust boundary ("must not do") and proof obligations, so the document records confirmed constraints rather than assumptions.
 - [bedrock-poc.md](../../aws/aws-ai-engineering/bedrock-poc.md): its least-privilege IAM and security-from-day-one steps are one way to enforce a trust boundary on AWS.
 - [rubrics-and-llm-judge.md](evals/rubrics-and-llm-judge.md): the second model call (the LLM judge) that grades the feature's output against the success criteria written here, calibrated so its scores can be trusted, and how to write the rubric it grades by.
 - [tool-use.md](tool-use.md): the `is_error` rule above applies to the tools that file defines, and a tool's output is one of the prompt-injection vectors listed above when the tool itself fetched from somewhere else.
 - [agent-orchestration.md](agent-orchestration.md): its orchestrator-workers pattern is the 15x token multiplier in the budget, and its human-in-the-loop checkpoints are one way to enforce the trust boundary before an irreversible action.
-- [hill-climb-lifecycle.md](evals/hill-climb-lifecycle.md): the trace it defines is how you find which step of a failing flow is the expensive, slow or erroring one.
-- [claude-api-foundations.md](claude-api-foundations.md): the sampling it describes (same prompt, different wording each run) is why evals and judges exist, and its tier and reasoning-mode choices are what an eval decides. Its Files API, not available on Bedrock or Vertex AI, is a concrete case of why platform choice constrains features.- [evaluation-plan.md](evals/evaluation-plan.md): picks up where the success criteria stop. It turns organizational KPIs into system goals and metrics, then into a roadmap that builds toward calibrated autoraters, where this file stops at the single feature.
+- [google-lifecycle.md](google-lifecycle.md): the trace it defines is how you find which step of a failing flow is the expensive, slow or erroring one.
+- [claude-api-foundations.md](claude-api-foundations.md): the sampling it describes (same prompt, different wording each run) is why evals and judges exist, and its tier and reasoning-mode choices are what an eval decides. Its Files API, not available on Bedrock or Vertex AI, is a concrete case of why platform choice constrains features.
+- [evaluation-plan.md](evals/evaluation-plan.md): picks up where the success criteria stop. It turns organizational KPIs into system goals and metrics, then into a roadmap that builds toward calibrated autoraters, where this file stops at the single feature.

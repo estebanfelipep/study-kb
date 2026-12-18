@@ -53,7 +53,7 @@ Don't leave the scale definitions abstract. Give an actual model output example 
 
 ## The LLM judge
 
-A **judge** is a second model call guided by a clear rubric. The same mechanism is called an **autorater** in the [hill-climb lifecycle](hill-climb-lifecycle.md): an automated system, typically a foundation model itself, that evaluates, scores or critiques another application's output.
+A **judge** is a second model call guided by a clear rubric. The same mechanism is called an **autorater** in the [Google lifecycle](../google-lifecycle.md): an automated system, typically a foundation model itself, that evaluates, scores or critiques another application's output.
 
 What makes a judge usable is asking it to provide strengths, weaknesses and reasoning alongside the score, rather than returning the score alone.
 
@@ -78,7 +78,7 @@ Before scaling a judge up, compare its outputs with human ratings and test that 
 ## Related
 
 - [design-document.md](../design-document.md): its success criteria say what the feature must produce, which is what the rubric grades against. Its calibrated LLM judge is the same mechanism as the judge here.
-- [hill-climb-lifecycle.md](hill-climb-lifecycle.md): the lifecycle builds a helpfulness rubric in the Evaluate stage and returns to it in Optimize when satisfaction comes in low. Its autorater is the judge, scaled up from rubrics that human annotators validated and kept calibrated by weekly human audits in production.
+- [google-lifecycle.md](../google-lifecycle.md): the lifecycle builds a helpfulness rubric in the Evaluate stage and returns to it in Optimize when satisfaction comes in low. Its autorater is the judge, scaled up from rubrics that human annotators validated and kept calibrated by weekly human audits in production.
 - [evaluation-plan.md](evaluation-plan.md): its roadmap places structured rubrics at step 5 and autorater calibration at step 6.
 - [agent-orchestration.md](../agent-orchestration.md): the evaluator-optimizer pattern uses an LLM to evaluate another LLM's output in a loop, the same mechanism as the judge, here used to grade a feature against a rubric instead of to refine one response.
 - [genai-poc.md](../genai-poc.md): the PoC's model-based evaluation type is this mechanism, and a calibrated judge is one way to run it.

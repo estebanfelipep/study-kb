@@ -2,7 +2,7 @@
 
 This file covers the evaluation plan, the document that translates organizational KPIs into system goals and measurable metrics, how to build one, a short worked example, a nine-step roadmap to implement it, and how to simulate test data for step 8.
 
-It builds on [hill-climb-lifecycle.md](hill-climb-lifecycle.md), which owns the process and the refund chatbot walk-through.
+It builds on [google-lifecycle.md](../google-lifecycle.md), which owns the process and the refund chatbot walk-through.
 
 ## What it is
 
@@ -32,7 +32,7 @@ In the lifecycle, stages 1 and 2 produce the KPIs and agent capabilities this pl
 
 ### Example: two goals from one chatbot
 
-The KPIs are the ones set in [stage 1 of the lifecycle](hill-climb-lifecycle.md). This is what the plan adds for each:
+The KPIs are the ones set in [stage 1 of the lifecycle](../google-lifecycle.md). This is what the plan adds for each:
 
 **Goal 1: decrease resolution time.** A request resolved through the chatbot is resolved faster than 2 hours, so the system goal is to resolve a high percentage of return and refund queries entirely through the chatbot, with no human agent involved. The metrics to hill climb are the correctness of the return request response, the absolute error of refund amounts, and the correctness of order and refund database lookup tool use. They are measured on a mix of sampled historic and simulated data, and later in a live A/B test.
 
@@ -64,7 +64,7 @@ The first row as a tree, from KPI down to the metrics:
 
 ## A short example of a plan
 
-The targeted KPIs and the agent capabilities of the refund chatbot are the outputs of [stages 1 and 2 of the lifecycle](hill-climb-lifecycle.md). On top of them, a plan for the chatbot has three parts. Items marked TBD are still to be decided. [Stage 4 of the lifecycle](hill-climb-lifecycle.md) holds the pre-launch plan in its finished form.
+The targeted KPIs and the agent capabilities of the refund chatbot are the outputs of [stages 1 and 2 of the lifecycle](../google-lifecycle.md). On top of them, a plan for the chatbot has three parts. Items marked TBD are still to be decided. [Stage 4 of the lifecycle](../google-lifecycle.md) holds the pre-launch plan in its finished form.
 
 | Part | Content |
 |---|---|
@@ -100,7 +100,7 @@ The deterministic metrics come first as cheap, fast early quality gates. Rubrics
 
 ## Simulating data (step 8)
 
-Step 8 of the roadmap fills gaps in the evaluation datasets with synthetic data. A simulated user conversation with the agent is a session built from one trace per turn, both defined in [hill-climb-lifecycle.md](hill-climb-lifecycle.md). The data simulator itself is built in that lifecycle's Evaluate stage from golden data, and the baseline test in Optimize runs on simulated data.
+Step 8 of the roadmap fills gaps in the evaluation datasets with synthetic data. A simulated user conversation with the agent is a session built from one trace per turn, both defined in [google-lifecycle.md](../google-lifecycle.md). The data simulator itself is built in that lifecycle's Evaluate stage from golden data, and the baseline test in Optimize runs on simulated data.
 
 ### Why real online data isn't enough
 
@@ -147,7 +147,7 @@ In the refund chatbot example, the team:
 
 ## Related
 
-- [hill-climb-lifecycle.md](hill-climb-lifecycle.md): the source of truth this plan builds on. It owns the six stages, the refund chatbot walk-through, and the pre-launch and post-launch plans. It also defines the span, trace and session that step 7's trajectories and tool calls are read from. This file adds the KPI-to-metric translation, a draft plan, and the roadmap for building the evaluation.
+- [google-lifecycle.md](../google-lifecycle.md): the source of truth this plan builds on. It owns the six stages, the refund chatbot walk-through, and the pre-launch and post-launch plans. It also defines the span, trace and session that step 7's trajectories and tool calls are read from. This file adds the KPI-to-metric translation, a draft plan, and the roadmap for building the evaluation.
 - [stakeholder-discovery.md](../stakeholder-discovery.md): a discovery call's translation table turns a stakeholder statement into a constraint and a design decision. This plan does the matching translation from a KPI to a system goal and a metric, so both sit between a stakeholder and the build.
 - [rubrics-and-llm-judge.md](rubrics-and-llm-judge.md): how to write the rubrics of steps 5 and 6, when to pick a fixed or an adaptive one, and the LLM judge (autorater) whose calibration is step 6.
 - [design-document.md](../design-document.md): the design document fixes success criteria before the build, which this plan then turns into KPIs, metrics and evaluation tasks.

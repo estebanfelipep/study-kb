@@ -1,12 +1,12 @@
-# The hill-climb lifecycle
+# Google's development lifecycle
 
-This file covers what an eval is, the span, trace and session an agent leaves behind, how tests and traces complement each other, and the six-stage development lifecycle for generative and agentic systems in Google's hill-climb framework: it builds the system backward from organizational KPIs, then improves it by hill climbing against measurements.
+This file records Google's six-stage development lifecycle for generative and agentic systems: it builds the system backward from organizational KPIs, then improves it by hill climbing against measurements. It also covers what an eval is, the span, trace and session an agent leaves behind, and how tests and traces complement each other.
 
 ## What an eval is
 
-An **eval** is a check of a generative system's output against defined criteria. Sampling makes the same prompt return different wording each run, so testing on exact text is unreliable ([claude-api-foundations.md](../claude-api-foundations.md)), and evals replace it. The criteria come from the feature's success criteria ([design-document.md](../design-document.md)) or, at organizational scale, from KPIs ([evaluation-plan.md](evaluation-plan.md)).
+An **eval** is a check of a generative system's output against defined criteria. Sampling makes the same prompt return different wording each run, so testing on exact text is unreliable ([claude-api-foundations.md](claude-api-foundations.md)), and evals replace it. The criteria come from the feature's success criteria ([design-document.md](design-document.md)) or, at organizational scale, from KPIs ([evaluation-plan.md](evals/evaluation-plan.md)).
 
-[genai-poc.md](../genai-poc.md) names three types by who or what judges the output: human, model-based and metrics-based.
+[genai-poc.md](genai-poc.md) names three types by who or what judges the output: human, model-based and metrics-based.
 
 ## What an agent leaves behind: span, trace, session
 
@@ -57,7 +57,7 @@ As generative models improve, their capabilities **don't scale uniformly**. This
 
 ## The six stages
 
-This lifecycle differs from the AI engineering loop in what it starts from: it takes **organizational KPIs** into account and makes them the foundation for building the agent.
+This lifecycle differs from the [AI engineering loop](ai-app-lifecycle.md#Where%20this%20lifecycle%20comes%20from) in what it starts from: it takes **organizational KPIs** into account and makes them the foundation for building the agent.
 
 ```mermaid
 flowchart TD
@@ -109,12 +109,12 @@ To auto-resolve refunds and returns safely and keep satisfaction up, the system 
 3. More experiments and vibe testing convince the team they can reliably identify when a customer makes a refund or return request.
 4. The team **redesigns** the system from fully automated into a **partially human-in-the-loop system**: the chatbot gathers the information for the request, and a **human support rep confirms or intervenes** before a refund is issued or a return accepted.
 
-This is the redesign [genai-poc.md](../genai-poc.md) points to when it lists tasks that demand perfect accuracy without human oversight as a poor fit, and the mandatory human checkpoint that [stakeholder-discovery.md](../stakeholder-discovery.md) derives from "clinicians will review the output anyway". Here the decision comes from vibe testing and the cost of errors, and stage 6 then tracks how often reps correct the bot.
+This is the redesign [genai-poc.md](genai-poc.md) points to when it lists tasks that demand perfect accuracy without human oversight as a poor fit, and the mandatory human checkpoint that [stakeholder-discovery.md](stakeholder-discovery.md) derives from "clinicians will review the output anyway". Here the decision comes from vibe testing and the cost of errors, and stage 6 then tracks how often reps correct the bot.
 
 ### 4. Evaluate
 
 - The team gathers **golden** historical data of refunds and returns from the human support agents, to identify edge cases and scenarios to test. The data feeds a **data simulator**, which the team keeps monitoring against manual and automated checks for correctness.
-- The team builds a **rubric** on chatbot helpfulness and validates it with human annotators before scaling its use with **autoraters**. See [rubrics-and-llm-judge.md](rubrics-and-llm-judge.md).
+- The team builds a **rubric** on chatbot helpfulness and validates it with human annotators before scaling its use with **autoraters**. See [rubrics-and-llm-judge.md](evals/rubrics-and-llm-judge.md).
 - The evaluation turns up **impolite customer behavior and strange requests** that make the chatbot go off the rails. The team goes back to **Design and build** to add guardrails for these cases.
 - The team writes a **formal pre-launch evaluation plan** to check that the organizational KPIs will be met:
 
@@ -164,10 +164,11 @@ The team runs a **post-launch evaluation plan** on the live system:
 
 ## Related
 
-- [evaluation-plan.md](evaluation-plan.md): builds on this lifecycle. It adds the KPI-to-system-goal-to-metric translation behind stages 1 and 2, a draft plan with thresholds, a nine-step roadmap for building the evaluation that stages 4 to 6 use, and how to simulate the test data of stages 4 and 5.
-- [rubrics-and-llm-judge.md](rubrics-and-llm-judge.md): how to write the helpfulness and tone rubrics that stage 4 validates with humans and stage 5 refines, and the LLM judge those rubrics are scaled up with.
-- [stakeholder-discovery.md](../stakeholder-discovery.md): the same translation from business words to constraints that stage 1 and 2 do, here ending in measurable metrics and there in design requirements.
-- [design-document.md](../design-document.md): the design document fixes success criteria before the build, and its calibrated LLM judge is the same mechanism as the autorater used here. Its cost and latency budget instruments tokens, latency and error rate per call, and a trace is where those per-step numbers come from.
-- [genai-poc.md](../genai-poc.md): the PoC is a time-boxed validation before launch, with success metrics and three evaluation types. This lifecycle derives its metrics from KPIs and continues past launch with monitoring and a failure loop.
-- [bedrock.md](../../../aws/aws-services/aws-ai/bedrock.md): Bedrock Guardrails are safeguards on model inputs and outputs, and the manual guardrail test set with a 100% pass rate is the launch check for safeguards of this kind. Bedrock's Model Evaluation covers the three evaluation types the stages draw on.
-- [agent-orchestration.md](../agent-orchestration.md): the stage 3 pivot to subagents and a human-in-the-loop step is the workflows-versus-agents decision applied to the refund and return flows.
+- [evaluation-plan.md](evals/evaluation-plan.md): builds on this lifecycle. It adds the KPI-to-system-goal-to-metric translation behind stages 1 and 2, a draft plan with thresholds, a nine-step roadmap for building the evaluation that stages 4 to 6 use, and how to simulate the test data of stages 4 and 5.
+- [rubrics-and-llm-judge.md](evals/rubrics-and-llm-judge.md): how to write the helpfulness and tone rubrics that stage 4 validates with humans and stage 5 refines, and the LLM judge those rubrics are scaled up with.
+- [stakeholder-discovery.md](stakeholder-discovery.md): the same translation from business words to constraints that stage 1 and 2 do, here ending in measurable metrics and there in design requirements.
+- [design-document.md](design-document.md): the design document fixes success criteria before the build, and its calibrated LLM judge is the same mechanism as the autorater used here. Its cost and latency budget instruments tokens, latency and error rate per call, and a trace is where those per-step numbers come from.
+- [genai-poc.md](genai-poc.md): the PoC is a time-boxed validation before launch, with success metrics and three evaluation types. This lifecycle derives its metrics from KPIs and continues past launch with monitoring and a failure loop.
+- [bedrock.md](../../aws/aws-services/aws-ai/bedrock.md): Bedrock Guardrails are safeguards on model inputs and outputs, and the manual guardrail test set with a 100% pass rate is the launch check for safeguards of this kind. Bedrock's Model Evaluation covers the three evaluation types the stages draw on.
+- [agent-orchestration.md](agent-orchestration.md): the stage 3 pivot to subagents and a human-in-the-loop step is the workflows-versus-agents decision applied to the refund and return flows.
+- [ai-app-lifecycle.md](ai-app-lifecycle.md): the KB's own eight-step lifecycle, built on this one and on the Langfuse AI engineering loop.

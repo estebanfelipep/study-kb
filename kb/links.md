@@ -74,6 +74,7 @@ _None yet._
 - [Chain of thought (AI Hero)](https://www.aihero.dev/workshops/ai-sdk-v5-crash-course/chain-of-thought-2y3wd/solution): AI SDK v5 crash course lesson on chain-of-thought. See [prompt-and-context-engineering.md](ai/ai-engineering/prompt-and-context-engineering.md).
 - [How to build production-grade generative AI applications (freeCodeCamp)](https://www.freecodecamp.org/news/how-to-build-production-grade-generative-ai-applications/#heading-qa-for-llm-applications-test-more-than-you-think): article whose QA section shows fixes for common agent malfunctions. See [prompt-and-context-engineering.md](ai/ai-engineering/prompt-and-context-engineering.md).
 - [Long context isn't the answer (HumanLayer)](https://www.humanlayer.dev/blog/long-context-isnt-the-answer): blog post on why a longer context window doesn't solve the problem. See [prompt-and-context-engineering.md](ai/ai-engineering/prompt-and-context-engineering.md).
+- [The AI Engineering Loop (Langfuse Academy)](https://langfuse.com/academy/ai-engineering-loop): Langfuse's map of the AI engineering lifecycle: trace, monitor, build datasets, experiment, evaluate. See [ai-app-lifecycle.md](ai/ai-engineering/ai-app-lifecycle.md).
 
 ## Code and repos
 

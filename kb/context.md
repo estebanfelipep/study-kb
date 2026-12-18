@@ -151,7 +151,7 @@ _Avoid:_ record linkage, identity resolution
 
 **ETL**: Extract, transform, load. Get data from sources, make it useful, and serve it to stakeholders. See [data-engineer-role.md](data-engineering/data-engineer-role.md).
 
-**Eval**: A check of a generative system's output against defined criteria. Needed because sampling makes the same prompt return different wording, so exact-text tests are unreliable. Built from the design document's success criteria. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md), [design-document.md](ai/ai-engineering/design-document.md) and [evaluation-plan.md](ai/ai-engineering/evals/evaluation-plan.md).
+**Eval**: A check of a generative system's output against defined criteria. Needed because sampling makes the same prompt return different wording, so exact-text tests are unreliable. Built from the design document's success criteria. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md), [design-document.md](ai/ai-engineering/design-document.md) and [evaluation-plan.md](ai/ai-engineering/evals/evaluation-plan.md).
 
 **Evaluation plan**: A structured document that translates organizational KPIs into system goals, target metrics and evaluation tasks, and serves as the interface between stakeholders and engineers. See [evaluation-plan.md](ai/ai-engineering/evals/evaluation-plan.md).
 
@@ -184,16 +184,16 @@ _Avoid:_ feedback loop
 
 **Glue auto scaling**: Adding and removing a Glue job's workers during a run, up to a maximum you set. See [glue.md](aws/aws-services/aws-analytics/glue.md).
 
-**Golden data (evaluation)**: Historical examples, such as refunds and returns handled by human support agents, used to find edge cases and to build a data simulator. Not the same as a golden record. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md).
+**Golden data (evaluation)**: Historical examples, such as refunds and returns handled by human support agents, used to find edge cases and to build a data simulator. Not the same as a golden record. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md).
 
 **Golden record**: The single trusted, merged record for one entity, built by matching and survivorship rules. See [unified-customer-data.md](data-engineering/unified-customer-data.md).
 _Avoid:_ customer 360, single customer view
 
 **GTM**: Go-to-market. The plan for taking a solution to its users: launch, adoption and rollout. It is the third part of the Claude Certified Architect course section "Stakeholder Engagement, Lifecycle & GTM", whose discovery lesson is in [stakeholder-discovery.md](ai/ai-engineering/stakeholder-discovery.md).
 
-**Hill climbing**: Improving a generative system step by step against measurable metrics: change the system, re-run the evaluation suite and keep the changes that raise the scores. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md).
+**Hill climbing**: Improving a generative system step by step against measurable metrics: change the system, re-run the evaluation suite and keep the changes that raise the scores. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md#5.%20Optimize%20and%20hill%20climb), and step 6 of [ai-app-lifecycle.md](ai/ai-engineering/ai-app-lifecycle.md#6.%20Hill%20climb%20/%20optimize), where it feeds the ship decision.
 
-**Human-in-the-loop (HITL)**: A design where a human confirms or intervenes before the system's output takes effect, such as a support rep confirming a chatbot's refund before it is issued. For agents, a checkpoint goes before a destructive tool call, after a planning step, or on unexpected tool output: see [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md), [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md) and [stakeholder-discovery.md](ai/ai-engineering/stakeholder-discovery.md).
+**Human-in-the-loop (HITL)**: A design where a human confirms or intervenes before the system's output takes effect, such as a support rep confirming a chatbot's refund before it is issued. For agents, a checkpoint goes before a destructive tool call, after a planning step, or on unexpected tool output: see [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md), [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md) and [stakeholder-discovery.md](ai/ai-engineering/stakeholder-discovery.md).
 
 **Hybrid search**: Retrieval that combines several relevance signals, such as keyword (BM25) and semantic search, into one ranking. See [core-concepts.md](ai/core-concepts.md).
 
@@ -296,7 +296,7 @@ _Avoid:_ sequential chaining
 
 **RAG**: Retrieval-augmented generation. Connecting a foundation model to external knowledge sources and retrieving relevant information to ground its responses. See [core-concepts.md](ai/core-concepts.md).
 
-**Ragged edge**: The way a generative model's capabilities don't scale uniformly: getting better at one task doesn't guarantee it gets better at closely related ones. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md).
+**Ragged edge**: The way a generative model's capabilities don't scale uniformly: getting better at one task doesn't guarantee it gets better at closely related ones. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md).
 
 **Raw zone**: The data lake zone that holds data as ingested, in its original format, kept for auditing and reprocessing. See [data-lake-zones.md](data-engineering/data-lake-zones.md).
 
@@ -342,7 +342,7 @@ _Avoid:_ SCD type 2
 
 **Serverless**: Building and running applications without managing infrastructure, paying only while code runs. See [orchestration-and-automation.md](data-engineering/orchestration-and-automation.md).
 
-**Session (agent)**: The entire multi-turn conversation between a user and an agent, which can contain several traces. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md).
+**Session (agent)**: The entire multi-turn conversation between a user and an agent, which can contain several traces. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md).
 
 **Shard**: An ordered unit of a Kinesis stream, with about 1 MB/s in and 2 MB/s out. See [kinesis-data-streams.md](aws/aws-services/aws-analytics/kinesis-data-streams.md).
 
@@ -354,7 +354,7 @@ _Avoid:_ SCD type 2
 
 **Source endpoint**: The DMS connection to the data store it migrates from. See [dms.md](aws/aws-services/aws-databases/dms.md).
 
-**Span**: A single timed step in an agent trace, such as a model call or a tool call. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md).
+**Span**: A single timed step in an agent trace, such as a model call or a tool call. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md).
 
 **Spectrum**: Redshift Spectrum, which queries files in S3 from Redshift without loading them. See [redshift.md](aws/aws-services/aws-analytics/redshift.md).
 
@@ -404,7 +404,7 @@ _Avoid:_ SCD type 2
 
 **Tokenization**: Replacing a sensitive value with a random token, with the real value kept in a separate, secured store, so authorized systems can reverse it. Unlike masking, which can't be reversed. See [troubleshooting-data-lakes.md](data-engineering/troubleshooting-data-lakes.md).
 
-**Trace (agent)**: A factual, immutable record of one agent invocation (a single turn): the model inputs, responses and tool calls, in order, built from spans. See [hill-climb-lifecycle.md](ai/ai-engineering/evals/hill-climb-lifecycle.md).
+**Trace (agent)**: A factual, immutable record of one agent invocation (a single turn): the model inputs, responses and tool calls, in order, built from spans. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md).
 
 **Transactional data lake**: A data lake whose tables use an open table format, so they support transactions, record updates and deletes. See [open-table-formats.md](data-engineering/open-table-formats.md).
 
