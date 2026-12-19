@@ -137,6 +137,7 @@ Read:
 
 Read:
 
+- [hill-climb-loop.md](hill-climbing/hill-climb-loop.md): the eight-step loop that produces the candidate this step compares, and the layers a change can land in.
 - [google-lifecycle.md](google-lifecycle.md#5.%20Optimize%20and%20hill%20climb): improving the system against measurements until the thresholds are met.
 - [google-lifecycle.md](google-lifecycle.md#Diagnose%20before%20re-prompting): finding what to change before changing it.
 
@@ -189,4 +190,5 @@ The diagram is this KB's own. It is based on Google's development lifecycle ([go
 - [genai-poc.md](genai-poc.md): the AWS-sourced PoC method, which runs the first steps in miniature.
 - [design-document.md](design-document.md): Anthropic's method for the design half of step 3 at the level of one feature.
 - [google-lifecycle.md](google-lifecycle.md): Google's six-stage lifecycle, which starts from organizational KPIs. This lifecycle is built on it.
+- [hill-climbing.md](hill-climbing/hill-climbing.md): Google's hill climb loop and its toolbox by layer, which fill in how step 6 and the return to step 3 are carried out.
 - [ai-engineering.md](ai-engineering.md): the folder index, which lists the same files by topic rather than by lifecycle stage.

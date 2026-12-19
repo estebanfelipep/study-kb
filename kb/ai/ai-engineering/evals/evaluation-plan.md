@@ -155,3 +155,4 @@ In the refund chatbot example, the team:
 - [bedrock.md](../../../aws/aws-services/aws-ai/bedrock.md): Bedrock's Model Evaluation is the AWS implementation of the three evaluation types in the table above.
 - [prompt-and-context-engineering.md](../prompt-and-context-engineering.md): its metrics for a memory-enabled agent (precision and recall, Recall@K, task success) are one set of capability metrics of the kind this plan defines per capability.
 - [claude-api-foundations.md](../claude-api-foundations.md): sampling makes the same prompt return different wording each run, which is why evaluation can't rely on exact text. Its rule "pick the smallest model that meets your eval" needs the eval this plan produces.
+- [hill-climb-loop.md](../hill-climbing/hill-climb-loop.md): the loop that uses this plan: its first step formalizes the plan and each iteration re-runs it against the baseline.

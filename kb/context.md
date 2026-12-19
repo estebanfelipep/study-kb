@@ -136,6 +136,8 @@ _Avoid:_ CoT
 
 **Driver (Spark)**: The process that turns a Spark job's code into a plan and hands the work out to executors. See [apache-spark.md](data-engineering/apache-spark.md).
 
+**D.U.M.B.**: Google's four principles for a tool a model can't easily misuse: Descriptive (name and description say what it does and when), Uniform (the same schemas and errors on every call), Minimal (few arguments, narrow scope) and Basic (single-purpose, no overlap with another tool). See [tool-layer.md](ai/ai-engineering/hill-climbing/tool-layer.md#Design%20a%20tool%20the%20model%20can't%20misuse).
+
 **Dynamic allocation**: A Spark setting that adds executors when tasks queue up and releases idle ones. See [apache-spark.md](data-engineering/apache-spark.md).
 
 **DynamicFrame**: The Glue ETL library's data structure for messy data, where the same field can be inconsistent across a dataset. See [glue.md](aws/aws-services/aws-analytics/glue.md).
@@ -191,7 +193,7 @@ _Avoid:_ customer 360, single customer view
 
 **GTM**: Go-to-market. The plan for taking a solution to its users: launch, adoption and rollout. It is the third part of the Claude Certified Architect course section "Stakeholder Engagement, Lifecycle & GTM", whose discovery lesson is in [stakeholder-discovery.md](ai/ai-engineering/stakeholder-discovery.md).
 
-**Hill climbing**: Improving a generative system step by step against measurable metrics: change the system, re-run the evaluation suite and keep the changes that raise the scores. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md#5.%20Optimize%20and%20hill%20climb), and step 6 of [ai-app-lifecycle.md](ai/ai-engineering/ai-app-lifecycle.md#6.%20Hill%20climb%20/%20optimize), where it feeds the ship decision.
+**Hill climbing**: Improving a generative system step by step against measurable metrics: change the system, re-run the evaluation suite and keep the changes that raise the scores. See [hill-climb-loop.md](ai/ai-engineering/hill-climbing/hill-climb-loop.md) for the loop, [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md#5.%20Optimize%20and%20hill%20climb) for the stage it belongs to, and step 6 of [ai-app-lifecycle.md](ai/ai-engineering/ai-app-lifecycle.md#6.%20Hill%20climb%20/%20optimize), where it feeds the ship decision.
 
 **Human-in-the-loop (HITL)**: A design where a human confirms or intervenes before the system's output takes effect, such as a support rep confirming a chatbot's refund before it is issued. For agents, a checkpoint goes before a destructive tool call, after a planning step, or on unexpected tool output: see [agent-orchestration.md](ai/ai-engineering/agent-orchestration.md), [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md) and [stakeholder-discovery.md](ai/ai-engineering/stakeholder-discovery.md).
 
@@ -221,6 +223,8 @@ _Avoid:_ customer 360, single customer view
 
 **LLM judge**: A second model call that grades an output against a rubric, asked for strengths, weaknesses and reasoning alongside the score so scores don't drift toward a safe middle number. Also called an autorater. See [rubrics-and-llm-judge.md](ai/ai-engineering/evals/rubrics-and-llm-judge.md).
 _Avoid:_ LLM-as-a-judge
+
+**Lost in the middle**: A RAG failure mode where the model misses a key detail because it sits in the middle of a long retrieved context. Clear chunk boundaries and fewer, better-ranked chunks help. See [context-agent-and-system-layers.md](ai/ai-engineering/hill-climbing/context-agent-and-system-layers.md#RAG).
 
 **MCP**: Model Context Protocol. A standard in which a server supplies ready-made tool definitions to an application, so you don't write and maintain each schema and execution function yourself. Runs over stdio (local) or Streamable HTTP (remote). See [tool-use.md](ai/ai-engineering/tool-use.md).
 
@@ -272,6 +276,8 @@ _Avoid:_ parallel processing
 **Partition key (stream)**: A producer-chosen value that decides which shard or partition a stream record goes to, keeping one key's records in order. See [batch-and-streaming.md](data-engineering/batch-and-streaming.md).
 
 **Partition key (table)**: A column a lake table is partitioned by, such as `year` or `day`. Queries that filter on it skip the other partitions. See [partitioning.md](data-engineering/partitioning.md).
+
+**PEFT**: Parameter-efficient fine-tuning. Adds a small set of parameters to a model and tunes only those, leaving the original weights unchanged. It is cheaper and faster than full fine-tuning but still a major undertaking, and Low-Rank Adaptation (LoRA) is its most common technique. See [model-and-prompt-layers.md](ai/ai-engineering/hill-climbing/model-and-prompt-layers.md#Fine-tuning).
 
 **PII**: Personally identifiable information. See [macie.md](aws/aws-services/aws-security/macie.md).
 
@@ -404,6 +410,8 @@ _Avoid:_ SCD type 2
 
 **Tokenization**: Replacing a sensitive value with a random token, with the real value kept in a separate, secured store, so authorized systems can reverse it. Unlike masking, which can't be reversed. See [troubleshooting-data-lakes.md](data-engineering/troubleshooting-data-lakes.md).
 
+**Tool ablation study**: Removing tools from the part of an agent that may have too many, then measuring tool selection on the tools that remain. If selection accuracy rises, the toolset was too large. See [tool-layer.md](ai/ai-engineering/hill-climbing/tool-layer.md#Selection).
+
 **Trace (agent)**: A factual, immutable record of one agent invocation (a single turn): the model inputs, responses and tool calls, in order, built from spans. See [google-lifecycle.md](ai/ai-engineering/google-lifecycle.md).
 
 **Transactional data lake**: A data lake whose tables use an open table format, so they support transactions, record updates and deletes. See [open-table-formats.md](data-engineering/open-table-formats.md).
@@ -413,6 +421,8 @@ _Avoid:_ SCD type 2
 **Trust boundary**: The line between inputs someone else can write (untrusted) and what the system is allowed to do, set in the design document as the smallest actions and access the feature needs. In a multi-component app, every seam between components is one. See [design-document.md](ai/ai-engineering/design-document.md).
 
 **Trust policy**: The resource-based policy attached to an IAM role that says who may assume it. Only roles have one. See [iam.md](aws/aws-services/aws-identity/iam.md).
+
+**TTFT / TTLT**: Time to first token and time to last token. Streaming improves the perceived latency (TTFT) even when TTLT is unchanged. See [latency-and-cost.md](ai/ai-engineering/hill-climbing/latency-and-cost.md#Latency).
 
 **User simulation**: Directing an AI to impersonate a user and running it against the real agent under evaluation, to generate multi-turn test data. See [evaluation-plan.md](ai/ai-engineering/evals/evaluation-plan.md).
 
